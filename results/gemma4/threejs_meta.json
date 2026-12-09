@@ -22,5 +22,13 @@
   "finish_reason": "stop",
   "html_saved": true,
   "html_chars": 10412
+ },
+ "garden": {
+  "seconds": 74.0,
+  "tokens": 6035,
+  "reasoning_tokens": 2477,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 10574
  }
 }

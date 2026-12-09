@@ -14,5 +14,13 @@
   "finish_reason": "stop",
   "html_saved": true,
   "html_chars": 5605
+ },
+ "garden": {
+  "seconds": 94.1,
+  "tokens": 6004,
+  "reasoning_tokens": 2878,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 10155
  }
 }

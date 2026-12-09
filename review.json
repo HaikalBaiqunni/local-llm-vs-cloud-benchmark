@@ -1,5 +1,5 @@
 {
- "verdict": "<p><b>Qwen3.8-27B makes the best scenes: 15/20.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 11/20.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 7/20.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 13/20, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but with two geometry bugs. The landscape (5/10) has the nicest valley of any model but obvious mistakes (too much snow, water leaking past the rim, framing). So on one attempt with no fixes, the cloud model did not clearly beat Qwen3.8 here. Its advantage in real use is speed and the ability to see the render and fix it. Since Claude scored its own work, read these two scores with caution.</p>",
+ "verdict": "<p><b>New test, Japanese garden (sakura, falling petals, Mount Fuji, koi pond):</b> Claude 8, Gemma 5, gpt-oss 3, Qwen 1. Qwen failed all four attempts: it overthought, ran out of room, stopped early, and finally wrote a complete file that crashed on a typo. Gemma and gpt-oss each worked on the first try. This test shows Qwen's weak spot most clearly: great when it lands, but unreliable on long creative code.</p><p><b>Qwen3.8-27B makes the best scenes when it finishes: 16/30.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 16/30.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 10/30.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 21/30, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but has two geometry bugs. The landscape (5/10) has a nice valley but obvious mistakes (too much snow, water leaking past the rim, framing). The garden (8/10) is the most complete scene in the test. Each was a single attempt with no fixes. The cloud model's clearest edge was consistency: all three scenes ran on the first try, while the best local model swung between 8/10 and a crash. Since Claude scored its own work, read these scores with caution.</p>",
  "gptoss": {
   "landscape": {
    "score": 4,
@@ -8,6 +8,10 @@
   "engine": {
    "score": 3,
    "notes": "Uncapped run. Now has translucent cylinders, pistons, a rod and a flywheel ring, but the parts are oddly oriented (sideways cylinders, a vertical shaft) and don't read as one engine. Still better than the capped run, which was a single box (1/10)."
+  },
+  "garden": {
+   "score": 3,
+   "notes": "Every element is technically there but crude: black ground, a square blue pond, a brown cone with a grey ball on top as Mount Fuji, three spindly trees with round pink puffs, a half-built torii and a few specks of petals."
   }
  },
  "gemma4": {
@@ -18,6 +22,10 @@
   "engine": {
    "score": 5,
    "notes": "Uncapped run (12,484 thinking tokens). Cylinders lying on their side with pistons and connecting rods visible inside, and an RPM label. Still very dark and awkwardly framed. Earlier attempts scored 4 and 2."
+  },
+  "garden": {
+   "score": 5,
+   "notes": "A round pond, three small sakura clumps, falling petals that are clearly visible, and a red torii. The camera is too high and far away, so it looks like a diorama, and Fuji is a hazy pyramid with no visible snow. First run was rerun because two models were loaded at once (6.8 tok/s); this run took 74 s."
   }
  },
  "qwen38": {
@@ -28,6 +36,10 @@
   "engine": {
    "score": 8,
    "notes": "Uncapped run with 32K context (14,926 thinking tokens). The best scene in the test: pistons in glass bores at staggered heights matching the 1-4 / 2-3 pairs, a HUD showing crank angle and which cylinders are on the down-stroke, a flywheel and good lighting. The connecting rods are hard to see. Up from 7/10 in the capped run, which had parts floating outside the bores."
+  },
+  "garden": {
+   "score": 1,
+   "notes": "Four attempts, none worked. No cap: 29,768 thinking tokens and no code. 20K cap: about 27,000 characters of code cut off by the 30K limit. 12K cap: stopped after 2,182 thinking tokens with an empty reply. Fourth run (12K cap, 11,846 thinking tokens): a complete, ambitious file, but a typo (ReferenceError: T is not defined) crashes it at start-up, so only the title on a cream background shows."
   }
  },
  "claude": {
@@ -38,6 +50,10 @@
   "engine": {
    "score": 8,
    "notes": "One attempt, self-scored. Correct slider-crank: every rod stays attached to its crank pin and piston pin, throws 1-4 / 2-3 are at 180 degrees, pistons with rings in glass bores, counterweights, main bearings, a flywheel and a HUD with RPM, crank angle and which pair is near the top. Two visible bugs: the flywheel rim ring is rotated the wrong way and sticks out like a hoop, and the cylinder head floats above the bores. About level with Qwen's engine."
+  },
+  "garden": {
+   "score": 8,
+   "notes": "One attempt, self-scored. Snow-capped Fuji filling the background, five branching sakura trees, a torii framing the pond, a red arched bridge, two stone lanterns, stepping stones and a raked gravel circle, with soft shadows. The koi and the falling petals are too small to see clearly, and the blossom clusters look blocky."
   }
  }
 }

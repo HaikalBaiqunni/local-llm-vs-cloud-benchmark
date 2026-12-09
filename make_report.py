@@ -14,7 +14,7 @@ MODELS = [  # folder, display name, detail
     ("qwen38", "Qwen3.8-27B", "UD-Q3_K_XL, 13.2 GB, vision"),
     ("claude", "Claude Opus 5.5 (cloud baseline)", "Anthropic cloud model, written in chat with the same prompt, one attempt, no fixes after seeing the render; time and tokens not comparable; self-scored"),
 ]
-TASK_TITLES = {"landscape": "Landscape: terrain, lake, trees, moving sun", "engine": "Inline-4 engine: crankshaft, rods, pistons"}
+TASK_TITLES = {"landscape": "Landscape: terrain, lake, trees, moving sun", "engine": "Inline-4 engine: crankshaft, rods, pistons", "garden": "Japanese garden: sakura, falling petals, Mount Fuji, koi pond"}
 
 
 def load(p: Path, default):
@@ -83,7 +83,7 @@ def main() -> None:
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three.js Model Showdown</title>
-<meta name="claude:search" content="A benchmark report comparing three local language models on writing Three.js animations: a procedural landscape and an inline-4 engine cutaway. Each model's result is shown as an animated GIF with a score out of 10, review notes, generation time and token counts, plus a summary table and a verdict. Similar to a model leaderboard or a side-by-side LLM coding showdown.">
+<meta name="claude:search" content="A benchmark report comparing three local language models and a cloud baseline on writing Three.js animations: a procedural landscape, an inline-4 engine cutaway and a Japanese garden with sakura and Mount Fuji. Each model's result is shown as an animated GIF with a score out of 10, review notes, generation time and token counts, plus a summary table and a verdict. Similar to a model leaderboard or a side-by-side LLM coding showdown.">
 <style>
 :root {{ --bg:#f6f7f9; --panel:#fff; --text:#1c2330; --muted:#5d6878; --line:#dfe3ea; --accent:#2f6fdb; --good:#1f8a4c; --bad:#c23b3b; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#11151c; --panel:#1a2029; --text:#e6eaf0; --muted:#9aa5b5; --line:#2c3440; --accent:#6ea0ff; --good:#4cc283; --bad:#ff7a7a; }} }}
@@ -116,7 +116,7 @@ ul.models {{ margin:6px 0 0; padding-left:20px; }}
 footer {{ margin-top:44px; color:var(--muted); font-size:.88rem; }}
 </style></head><body><main>
   <h1>Three.js Model Showdown</h1>
-  <p class="lede">Three local models were each asked to write a complete Three.js animation from the same prompt. Each result was rendered in headless Edge and recorded as a GIF, about 7 seconds of animation at real speed. Hardware: RTX 4090 Laptop (16 GB VRAM), every model fully in VRAM, temperature 0.6. Each scene shows the model's best attempt across several runs: first with an 8,192-token thinking cap, then with no cap and a 32K context. Each card notes which run is shown. Claude Opus 5.5 (a cloud model) is added as a reference baseline: it wrote both scenes once from the same prompt, recorded the same way. Its time and token counts are not comparable, and its scores are self-assessed, so treat them with caution.</p>
+  <p class="lede">Three local models were each asked to write a complete Three.js animation from the same prompt. Each result was rendered in headless Edge and recorded as a GIF, about 7 seconds of animation at real speed. Hardware: RTX 4090 Laptop (16 GB VRAM), every model fully in VRAM, temperature 0.6. Each scene shows the model's best attempt across several runs: first with an 8,192-token thinking cap, then with no cap and a 32K context. Each card notes which run is shown. Claude Opus 5.5 (a cloud model) is added as a reference baseline: it wrote each scene once from the same prompt, recorded the same way. Its time and token counts are not comparable, and its scores are self-assessed, so treat them with caution.</p>
   <div class="panel verdict"><h2 style="margin-top:0">Verdict</h2>{verdict}</div>
   <h2>Summary</h2>
   <div class="panel table-wrap"><table>

@@ -8,5 +8,10 @@
   "reasoning_tokens": null,
   "html_chars": 10120,
   "note": "written by Claude in chat; time/tokens not comparable"
+ },
+ "garden": {
+  "reasoning_tokens": null,
+  "html_chars": 18341,
+  "note": "written by Claude in chat; time/tokens not comparable"
  }
 }

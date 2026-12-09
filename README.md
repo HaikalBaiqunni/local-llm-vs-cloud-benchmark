@@ -7,7 +7,7 @@ The local models were tested on four kinds of work:
 - coding
 - multi-step reasoning
 - tool calling
-- a hard visual test: writing complete Three.js animations, recorded as GIFs
+- a hard visual test: writing complete Three.js animations (a landscape, an inline-4 engine, a Japanese garden with sakura and Mount Fuji), recorded as GIFs
 
 **📊 Visual report:** https://haikalbaiqunni.github.io/local-llm-vs-cloud-benchmark/ (source: [`docs/index.html`](docs/index.html)). It has GIFs of every scene, scores, notes and the live scenes.
 
@@ -33,17 +33,18 @@ The local models were tested on four kinds of work:
 | Tool calling (6 scenarios) | 6/6 (39 s) | 6/6 (43 s) | 6/6 (56 s) | – |
 | **Three.js landscape** (/10) | 4 | 6 | 7 | 5* |
 | **Three.js inline-4 engine** (/10) | 3 | 5 | 8 | 8* |
-| **Three.js total** | 7/20 | 11/20 | **15/20** | 13/20* |
+| **Three.js Japanese garden** (/10) | 3 | 5 | 1 (4 attempts, none ran) | 8* |
+| **Three.js total** | 10/30 | 16/30 | 16/30 | 21/30* |
 
 \* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
 
 ### Takeaways
 
 - **The easy tests don't separate the models.** All three local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
-- **Qwen3.8-27B makes the best scenes, but it's slow and unpredictable.** With no thinking cap it can overthink and run out of room before writing any code. A high cap (16–24K) and a 32K context work best.
+- **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all four garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, and finally wrote a file that crashed on a typo.
 - **Gemma 4 is the fast, dependable middle option.** Every attempt ran.
 - **gpt-oss-20b is great at reasoning and tools, and weak at spatial 3D code.**
-- **The cloud baseline didn't clearly beat the best local model on a single attempt.** Its real advantage is speed and being able to look at the result and fix it.
+- **The cloud baseline's clearest edge was consistency.** All three of its scenes ran on the first try. The best local model swung between 8/10 and a crash. In real use the cloud model is also faster and can look at the result and fix it.
 
 ## Reproduce
 

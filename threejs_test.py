@@ -44,6 +44,13 @@ TASKS = {
   using correct slider-crank kinematics (not a plain sine wave on the piston).
 - A flywheel on one end, and an on-screen label showing the RPM.
 - Metallic materials with good lighting; the camera orbits slowly and automatically.""" + RULES,
+    "garden": """Create an animated 3D Japanese garden scene with Three.js:
+- At least 3 cherry blossom (sakura) trees with procedurally branching trunks and pink blossom canopies.
+- Sakura petals falling and drifting in the wind (at least 200 petals, continuously recycled).
+- Mount Fuji in the background: a large volcano with a snow-capped peak.
+- A koi pond with an animated water surface and a few koi fish swimming in it.
+- At least two of: a red torii gate, a stone lantern, a wooden arched bridge, raked gravel, stepping stones.
+- Soft lighting with shadows; the camera moves slowly and automatically around the garden.""" + RULES,
 }
 
 

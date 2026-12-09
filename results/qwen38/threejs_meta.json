@@ -23,5 +23,37 @@
   "finish_reason": "length",
   "html_saved": false,
   "html_chars": 0
+ },
+ "garden": {
+  "seconds": 521.2,
+  "tokens": 26008,
+  "reasoning_tokens": 11846,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 26598
+ },
+ "garden_uncapped_failed": {
+  "seconds": 659.6,
+  "tokens": 30000,
+  "reasoning_tokens": 29768,
+  "finish_reason": "length",
+  "html_saved": false,
+  "html_chars": 0
+ },
+ "garden_cap20k_truncated": {
+  "seconds": 636.1,
+  "tokens": 30000,
+  "reasoning_tokens": 19722,
+  "finish_reason": "length",
+  "html_saved": false,
+  "html_chars": 0
+ },
+ "garden_cap12k_empty": {
+  "seconds": 85.5,
+  "tokens": 2198,
+  "reasoning_tokens": 2182,
+  "finish_reason": "stop",
+  "html_saved": false,
+  "html_chars": 0
  }
 }
