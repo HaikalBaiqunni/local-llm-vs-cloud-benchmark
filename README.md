@@ -33,15 +33,17 @@ The local models were tested on four kinds of work:
 | Tool calling (6 scenarios) | 6/6 (39 s) | 6/6 (43 s) | 6/6 (56 s) | – |
 | **Three.js landscape** (/10) | 4 | 6 | 7 | 5* |
 | **Three.js inline-4 engine** (/10) | 3 | 5 | 8 | 8* |
-| **Three.js Japanese garden** (/10) | 3 | 5 | 1 (7 attempts, none ran) | 8* |
-| **Three.js total** | 10/30 | 16/30 | 16/30 | 21/30* |
+| **Three.js Japanese garden** (/10) | 3 | 5 | 1 → **7 after a 1-line fix**† | 8* |
+| **Three.js total** | 10/30 | 16/30 | 16/30 (22/30 fixed†) | 21/30* |
+
+† Qwen's garden failed on all 7 attempts. In the last one, the only bug was a wrong import path (`utils/BufferUtils.js` instead of `utils/BufferGeometryUtils.js`). The report shows the scene with that one line fixed, clearly marked, next to the original error, because the point is to see what a local model can produce. The as-generated score stays 1/10. Files: `results/qwen38/scene_garden.html` (original) and `results/qwen38/garden_fixed/` (fixed).
 
 \* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
 
 ### Takeaways
 
 - **The easy tests don't separate the models.** All three local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
-- **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all seven garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, wrote complete files broken by garbled characters (12K, 16K and 18K caps), and finally, with MTP off, clean code with one wrong import path. Fixing that single line gives a scene worth about 8/10, but the rule is one run with no fixes.
+- **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all seven garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, wrote complete files broken by garbled characters (12K, 16K and 18K caps), and finally, with MTP off, clean code with one wrong import path. With that single line fixed, the scene scores 7/10. The report shows the fixed version, marked as such.
 - **Gemma 4 is the fast, dependable middle option.** Every attempt ran.
 - **gpt-oss-20b is great at reasoning and tools, and weak at spatial 3D code.**
 - **The cloud baseline's clearest edge was consistency.** All three of its scenes ran on the first try. The best local model swung between 8/10 and a crash. In real use the cloud model is also faster and can look at the result and fix it.

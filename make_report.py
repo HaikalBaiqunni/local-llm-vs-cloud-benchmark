@@ -40,8 +40,10 @@ def main() -> None:
         for task in TASKS:
             m, cap = meta.get(task, {}), load(d / f"scene_{task}_capture.json", {})
             rv = review.get(folder, {}).get(task, {})
-            gif = d / f"scene_{task}.gif"
-            live = d / f"scene_{task}.html"
+            fx = rv.get("fixed")  # {"dir", "score", "error", "fix", "notes"}: shown instead of the broken original
+            src = d / fx["dir"] if fx else d
+            gif = src / f"scene_{task}.gif"
+            live = src / f"scene_{task}.html"
             gif_rel = live_rel = None
             if gif.exists():
                 gif_rel = f"assets/{folder}_{task}.gif"
@@ -51,22 +53,32 @@ def main() -> None:
                 shutil.copy(live, OUT / live_rel)
             errs = cap.get("errors", [])
             score = rv.get("score")
+            badge = f"{score if score is not None else '–'}<small>/10</small>"
+            score_cell = f"{score if score is not None else '–'}/10"
+            fix_html = ""
+            if fx:
+                badge = f"{score}<small>/10 → </small>{fx['score']}<small>/10 fixed</small>"
+                score_cell = f"{score}/10 ({fx['score']} fixed)"
+                fix_html = (f"<div class='fix'><p><b>As generated:</b> {esc(fx['error'])}</p>"
+                            f"<p><b>Fix applied by the reviewer:</b> {esc(fx['fix'])}</p>"
+                            f"<p><b>After the fix (shown):</b> {esc(fx['notes'])}</p></div>")
             rows.append(f"<tr><td>{esc(name)}</td><td>{esc(task)}</td>"
                         f"<td class='num'>{m.get('seconds', '–')} s</td><td class='num'>{m.get('tokens', '–')}</td>"
                         f"<td class='num'>{m.get('reasoning_tokens') if m.get('reasoning_tokens') is not None else '–'}</td>"
                         f"<td class='num'>{m.get('html_chars', 0):,}</td>"
                         f"<td>{'<span class=bad>' + str(len(errs)) + '</span>' if errs else '<span class=good>0</span>'}</td>"
-                        f"<td class='num score'>{score if score is not None else '–'}/10</td></tr>")
+                        f"<td class='num score'>{score_cell}</td></tr>")
             media = (f"<img src='{gif_rel}' alt='{esc(name)} {esc(task)} animation' loading='lazy'>" if gif_rel
                      else "<div class='nogif'>No animation: the model produced no runnable HTML</div>")
             err_html = ("<details class='errs'><summary>" + str(len(errs)) + " JavaScript error(s)</summary><ul>"
                         + "".join(f"<li><code>{esc(e)}</code></li>" for e in errs) + "</ul></details>") if errs else ""
             cards[task].append(f"""
       <article class="card">
-        <header><h3>{esc(name)}</h3><span class="score-badge">{score if score is not None else '–'}<small>/10</small></span></header>
+        <header><h3>{esc(name)}</h3><span class="score-badge">{badge}</span></header>
         <div class="media">{media}</div>
         <p class="stats">{m.get('seconds', '–')} s to write · {m.get('tokens', '–')} tokens · {m.get('html_chars', 0):,} chars of HTML</p>
         <p class="notes">{esc(rv.get('notes', 'Not reviewed yet.'))}</p>
+        {fix_html}
         {err_html}
         {f"<a class='live' href='{live_rel}' target='_blank' rel='noopener'>Open the live scene ↗</a>" if live_rel else ''}
       </article>""")
@@ -111,12 +123,13 @@ th {{ color:var(--muted); font-weight:600; }} td.num {{ text-align:right; font-v
 .live {{ color:var(--accent); font-weight:600; text-decoration:none; margin-top:auto; }}
 details.prompt {{ margin:0 0 14px; }} details summary {{ cursor:pointer; color:var(--accent); }}
 pre {{ white-space:pre-wrap; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; font-size:.85rem; }}
+.fix {{ background:color-mix(in srgb, var(--accent) 9%, transparent); border-left:3px solid var(--accent); border-radius:6px; padding:8px 10px; font-size:.9rem; }} .fix p {{ margin:.25em 0; }}
 .errs code {{ font-size:.8rem; color:var(--bad); word-break:break-word; }}
 ul.models {{ margin:6px 0 0; padding-left:20px; }}
 footer {{ margin-top:44px; color:var(--muted); font-size:.88rem; }}
 </style></head><body><main>
   <h1>Three.js Model Showdown</h1>
-  <p class="lede">Three local models were each asked to write a complete Three.js animation from the same prompt. Each result was rendered in headless Edge and recorded as a GIF, about 7 seconds of animation at real speed. Hardware: RTX 4090 Laptop (16 GB VRAM), every model fully in VRAM, temperature 0.6. Each scene shows the model's best attempt across several runs: first with an 8,192-token thinking cap, then with no cap and a 32K context. Each card notes which run is shown. Claude Opus 5.5 (a cloud model) is added as a reference baseline: it wrote each scene once from the same prompt, recorded the same way. Its time and token counts are not comparable, and its scores are self-assessed, so treat them with caution.</p>
+  <p class="lede">Three local models were each asked to write a complete Three.js animation from the same prompt. Each result was rendered in headless Edge and recorded as a GIF, about 7 seconds of animation at real speed. Hardware: RTX 4090 Laptop (16 GB VRAM), every model fully in VRAM, temperature 0.6. Each scene shows the model's best attempt across several runs: first with an 8,192-token thinking cap, then with no cap and a 32K context. Each card notes which run is shown. When a scene failed on a tiny bug, the card shows the error as generated, the exact fix the reviewer applied, and the fixed result, with both scores. Claude Opus 5.5 (a cloud model) is added as a reference baseline: it wrote each scene once from the same prompt, recorded the same way. Its time and token counts are not comparable, and its scores are self-assessed, so treat them with caution.</p>
   <div class="panel verdict"><h2 style="margin-top:0">Verdict</h2>{verdict}</div>
   <h2>Summary</h2>
   <div class="panel table-wrap"><table>
