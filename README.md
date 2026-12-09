@@ -33,7 +33,7 @@ The local models were tested on four kinds of work:
 | Tool calling (6 scenarios) | 6/6 (39 s) | 6/6 (43 s) | 6/6 (56 s) | – |
 | **Three.js landscape** (/10) | 4 | 6 | 7 | 5* |
 | **Three.js inline-4 engine** (/10) | 3 | 5 | 8 | 8* |
-| **Three.js Japanese garden** (/10) | 3 | 5 | 1 (4 attempts, none ran) | 8* |
+| **Three.js Japanese garden** (/10) | 3 | 5 | 1 (5 attempts, none ran) | 8* |
 | **Three.js total** | 10/30 | 16/30 | 16/30 | 21/30* |
 
 \* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
@@ -41,7 +41,7 @@ The local models were tested on four kinds of work:
 ### Takeaways
 
 - **The easy tests don't separate the models.** All three local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
-- **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all four garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, and finally wrote a file that crashed on a typo.
+- **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all five garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, and twice wrote a complete file that broke on a one-character mistake (12K and 16K caps).
 - **Gemma 4 is the fast, dependable middle option.** Every attempt ran.
 - **gpt-oss-20b is great at reasoning and tools, and weak at spatial 3D code.**
 - **The cloud baseline's clearest edge was consistency.** All three of its scenes ran on the first try. The best local model swung between 8/10 and a crash. In real use the cloud model is also faster and can look at the result and fix it.
