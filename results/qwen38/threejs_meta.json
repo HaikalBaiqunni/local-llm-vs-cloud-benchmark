@@ -25,12 +25,12 @@
   "html_chars": 0
  },
  "garden": {
-  "seconds": 527.3,
-  "tokens": 25115,
-  "reasoning_tokens": 15862,
+  "seconds": 635.7,
+  "tokens": 29102,
+  "reasoning_tokens": 17883,
   "finish_reason": "stop",
   "html_saved": true,
-  "html_chars": 23620
+  "html_chars": 28909
  },
  "garden_uncapped_failed": {
   "seconds": 659.6,
@@ -63,5 +63,13 @@
   "finish_reason": "stop",
   "html_saved": true,
   "html_chars": 26598
+ },
+ "garden_cap16k_syntax": {
+  "seconds": 527.3,
+  "tokens": 25115,
+  "reasoning_tokens": 15862,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 23620
  }
 }
