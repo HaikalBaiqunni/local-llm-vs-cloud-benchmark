@@ -1,0 +1,110 @@
+[
+ {
+  "id": "riddle_id",
+  "ok": true,
+  "answer": "Budi",
+  "expected": "['budi']",
+  "seconds": 59.3,
+  "tokens": 653,
+  "reply": "Ibu Budi memiliki tiga anak. Berdasarkan kalimat pertama, \"Ibu Budi\" menunjukkan bahwa salah satu anaknya adalah Budi.\n\nJika anak pertama bernama Januari dan anak kedua bernama Februari, maka anak ketiga adalah Budi.\n\nANSWER: Budi"
+ },
+ {
+  "id": "bat_ball",
+  "ok": true,
+  "answer": "15",
+  "expected": "[15, 0.15]",
+  "seconds": 10.2,
+  "tokens": 1232,
+  "reply": "Let the cost of the notebook be $n$ and the cost of the pen be $p$.\n\nBased on the problem, we have two equations:\n1. $n + p = 1.30$ (The total cost of the notebook and the pen is $1.30)\n2. $n = p + 1.00$ (The notebook costs $1.00 more than the pen)\n\nSubstitute the second equation into the first:\n$(p + 1.00) + p = 1.30$\n\nCombine the terms:\n$2p + 1.00 = 1.30$\n\nSubtract 1.00 from both sides:\n$2p = 0.30$\n\nDivide by 2:\n$p = 0.15$\n\nThe cost of the pen is $0.15. To convert this to cents, we multiply by 100:\n$0.15 \\times 100 = 15$ cents.\n\nCheck the result:\nIf the pen costs 15 cents ($0.15), the notebook costs $0.15 + $1.00 = $1.15.\nThe total cost is $1.15 + $0.15 = $1.30.\nThe notebook ($1.15) is indeed $1.00 more than the pen ($0.15).\n\nANSWER: 15"
+ },
+ {
+  "id": "weekday",
+  "ok": true,
+  "answer": "Thursday",
+  "expected": "['thursday']",
+  "seconds": 8.8,
+  "tokens": 984,
+  "reply": "To find out what day of the week it will be 100 days from today, we can use the fact that the days of the week repeat every 7 days.\n\n1.  **Identify the current day:** Today is Tuesday.\n2.  **Determine the number of days to add:** 100 days.\n3.  **Calculate the remainder when 100 is divided by 7:**\n    *   $100 \\div 7 = 14$ with a remainder.\n    *   $14 \\times 7 = 98$.\n    *   $100 - 98 = 2$.\n    *   The remainder is 2.\n4.  **Add the remainder to the current day:**\n    *   Today is Tuesday.\n    *   1 day from today is Wednesday.\n    *   2 days from today is Thursday.\n\nTherefore, 100 days from today will be Thursday.\n\nANSWER: Thursday"
+ },
+ {
+  "id": "letters",
+  "ok": true,
+  "answer": "6",
+  "expected": "6",
+  "seconds": 38.4,
+  "tokens": 5361,
+  "reply": "To find the number of times the letter 'r' appears in the phrase 'strawberry raspberry', let's count them one by one:\n\n1.  In the word 'strawberry':\n    *   s\n    *   t\n    *   **r** (1)\n    *   a\n    *   w\n    *   b\n    *   e\n    *   **r** (2)\n    *   **r** (3)\n    *   y\n    The word 'strawberry' contains 3 'r's.\n\n2.  In the word 'raspberry':\n    *   **r** (4)\n    *   a\n    *   s\n    *   p\n    *   b\n    *   e\n    *   **r** (5)\n    *   **r** (6)\n    *   y\n    The word 'raspberry' contains 3 'r's.\n\nAdding them together: 3 (from strawberry) + 3 (from raspberry) = 6.\n\nANSWER: 6"
+ },
+ {
+  "id": "boxes",
+  "ok": true,
+  "answer": "Mixed",
+  "expected": "['mixed']",
+  "seconds": 33.2,
+  "tokens": 4225,
+  "reply": "To solve this puzzle, let's list the labels and the possible contents of each box, keeping in mind that every label is wrong.\n\n1.  **The Labels:**\n    *   Box 1: 'Apples'\n    *   Box 2: 'Oranges'\n    *   Box 3: 'Mixed'\n\n2.  **The Rule:** Every label is wrong. This means:\n    *   The 'Apples' box does not contain only apples.\n    *   The 'Oranges' box does not contain only oranges.\n    *   The 'Mixed' box does not contain both apples and oranges.\n\n3.  **The Action:** You take one fruit from the box labeled 'Mixed' and it is an apple.\n    *   Since the 'Mixed' label is wrong, the box cannot be the 'Mixed' box (which contains both).\n    *   Since you found an apple, and the box cannot be 'Mixed', the box labeled 'Mixed' must be the 'Apples' box.\n\n4.  **The Remaining Boxes and Contents:**\n    *   We have two labels left: 'Apples' and 'Oranges'.\n    *   We have two contents left: 'Oranges' and 'Mixed'.\n\n5.  **Assigning the Remaining Contents:**\n    *   The box labeled 'Oranges' cannot contain oranges (because every label is wrong).\n    *   Therefore, the box labeled 'Oranges' must contain the only other remaining option: 'Mixed'.\n    *   This leaves the box labeled 'Apples' to contain 'Oranges'.\n\n6.  **Final Verification:**\n    *   Box labeled 'Apples' contains Oranges (Label is wrong: Yes)\n    *   Box labeled 'Oranges' contains Mixed (Label is wrong: Yes)\n    *   Box labeled 'Mixed' contains Apples (Label is wrong: Yes)\n    *   All conditions are satisfied.\n\nThe box labeled 'Oranges' contains Mixed.\n\nANSWER: Mixed"
+ },
+ {
+  "id": "sum_3_5",
+  "ok": true,
+  "answer": "9368",
+  "expected": "9368",
+  "seconds": 53.4,
+  "tokens": 7604,
+  "reply": "To find the sum of all integers from 1 to 200 (inclusive) that are divisible by 3 or by 5, we use the Principle of Inclusion-Exclusion.\n\nLet $A$ be the set of integers from 1 to 200 that are divisible by 3.\nLet $B$ be the set of integers from 1 to 200 that are divisible by 5.\nWe want to find the sum of the elements in the union $A \\cup B$, which is given by:\n$$\\text{Sum}(A \\cup B) = \\text{Sum}(A) + \\text{Sum}(B) - \\text{Sum}(A \\cap B)$$\n\n1. **Sum of integers in $A$ (divisible by 3):**\nThe integers are $3, 6, 9, \\dots, 198$.\nThis is an arithmetic progression where the first term $a_1 = 3$, the last term $a_n = 198$, and the number of terms $n = \\lfloor 200/3 \\rfloor = 66$.\nThe sum is:\n$$\\text{Sum}(A) = \\frac{n}{2}(a_1 + a_n) = \\frac{66}{2}(3 + 198) = 33 \\times 201 = 6633$$\n\n2. **Sum of integers in $B$ (divisible by 5):**\nThe integers are $5, 10, 15, \\dots, 200$.\nThis is an arithmetic progression where the first term $a_1 = 5$, the last term $a_n = 200$, and the number of terms $n = \\lfloor 200/5 \\rfloor = 40$.\nThe sum is:\n$$\\text{Sum}(B) = \\frac{n}{2}(a_1 + a_n) = \\frac{40}{2}(5 + 200) = 20 \\times 205 = 4100$$\n\n3. **Sum of integers in $A \\cap B$ (divisible by both 3 and 5, i.e., divisible by 15):**\nThe integers are $15, 30, 45, \\dots, 195$.\nThis is an arithmetic progression where the first term $a_1 = 15$, the last term $a_n = 195$, and the number of terms $n = \\lfloor 200/15 \\rfloor = 13$.\nThe sum is:\n$$\\text{Sum}(A \\cap B) = \\frac{n}{2}(a_1 + a_n) = \\frac{13}{2}(15 + 195) = \\frac{13}{2}(210) = 13 \\times 105 = 1365$$\n\n4. **Final calculation:**\nUsing the Principle of Inclusion-Exclusion:\n$$\\text{Sum}(A \\cup B) = 6633 + 4100 - 1365 = 10733 - 1365 = 9368$$\n\nANSWER: 9368"
+ },
+ {
+  "id": "thermal",
+  "ok": true,
+  "answer": "2.4",
+  "expected": "2.4",
+  "seconds": 20.7,
+  "tokens": 2858,
+  "reply": "To find the increase in the length of the steel rod, we use the formula for linear thermal expansion:\n\n$$\\Delta L = \\alpha \\cdot L_0 \\cdot \\Delta T$$\n\nWhere:\n- $\\Delta L$ is the change in length.\n- $\\alpha$ is the coefficient of linear thermal expansion ($12 \\times 10^{-6} \\text{ per °C}$).\n- $L_0$ is the initial length ($2.000 \\text{ m}$).\n- $\\Delta T$ is the change in temperature ($T_{\\text{final}} - T_{\\text{initial}}$).\n\n1.  **Calculate the change in temperature ($\\Delta T$):**\n    $$\\Delta T = 120 \\text{ °C} - 20 \\text{ °C} = 100 \\text{ °C}$$\n\n2.  **Calculate the change in length ($\\Delta L$) in meters:**\n    $$\\Delta L = (12 \\times 10^{-6} \\text{ /°C}) \\cdot (2.000 \\text{ m}) \\cdot (100 \\text{ °C})$$\n    $$\\Delta L = 12 \\times 10^{-6} \\cdot 200 \\text{ m}$$\n    $$\\Delta L = 2400 \\times 10^{-6} \\text{ m}$$\n    $$\\Delta L = 0.0024 \\text{ m}$$\n\n3.  **Convert the change in length from meters to millimeters:**\n    Since $1 \\text{ m} = 1000 \\text{ mm}$:\n    $$\\Delta L = 0.0024 \\text{ m} \\times 1000 \\text{ mm/m} = 2.4 \\text{ mm}$$\n\nThe steel rod gets longer by 2.4 millimetres.\n\nANSWER: 2.4"
+ },
+ {
+  "id": "dice",
+  "ok": true,
+  "answer": "3/4",
+  "expected": "3/4",
+  "seconds": 34.8,
+  "tokens": 2804,
+  "reply": "To find the probability that the product of two numbers rolled on two fair six-sided dice is even, we can use the complement rule.\n\n1.  **Total possible outcomes:**\n    Each die has 6 faces, so when two dice are rolled, the total number of possible outcomes is:\n    $$6 \\times 6 = 36$$\n\n2.  **Condition for an even product:**\n    The product of two integers is even if at least one of the integers is even.\n    The product of two integers is odd if and only if both integers are odd.\n\n3.  **Finding the probability of an odd product:**\n    On a single six-sided die, the odd numbers are {1, 3, 5}. There are 3 odd numbers.\n    For the product of two dice to be odd, both dice must show an odd number.\n    The number of ways to get an odd number on the first die is 3.\n    The number of ways to get an odd number on the second die is 3.\n    So, the number of outcomes where both dice are odd is:\n    $$3 \\times 3 = 9$$\n    The probability of the product being odd is:\n    $$P(\\text{odd}) = \\frac{9}{36} = \\frac{1}{4}$$\n\n4.  **Finding the probability of an even product:**\n    Using the complement rule:\n    $$P(\\text{even}) = 1 - P(\\text{odd})$$\n    $$P(\\text{even}) = 1 - \\frac{1}{4} = \\frac{3}{4}$$\n\n5.  **Verification:**\n    Alternatively, we can count the even product outcomes directly:\n    - (Even, Even): $3 \\times 3 = 9$ outcomes\n    - (Even, Odd): $3 \\times 3 = 9$ outcomes\n    - (Odd, Even): $3 \\times 3 = 9$ outcomes\n    Total even outcomes = $9 + 9 + 9 = 27$.\n    The probability is $\\frac{27}{36}$.\n    Reducing the fraction: $\\frac{27}{36} = \\frac{3}{4}$.\n\nANSWER: 3/4"
+ },
+ {
+  "id": "ages",
+  "ok": true,
+  "answer": "Bob",
+  "expected": "['bob']",
+  "seconds": 9.9,
+  "tokens": 1111,
+  "reply": "To determine the second youngest person, let's list the relationships given:\n\n1. Alice is older than Bob (Alice > Bob).\n2. Carol is younger than Bob (Bob > Carol).\n3. Dave is older than Alice (Dave > Alice).\n\nNow, let's combine these relationships into a single sequence:\n- From (1) and (2), we have: Alice > Bob > Carol.\n- From (3), we know Dave is older than Alice: Dave > Alice > Bob > Carol.\n\nThe order from oldest to youngest is:\n1. Dave (Oldest)\n2. Alice\n3. Bob\n4. Carol (Youngest)\n\nThe order from youngest to oldest is:\n1. Carol (Youngest)\n2. Bob (Second youngest)\n3. Alice (Third youngest/Second oldest)\n4. Dave (Oldest)\n\nThe second youngest person is Bob.\n\nANSWER: Bob"
+ },
+ {
+  "id": "sheep",
+  "ok": true,
+  "answer": "9",
+  "expected": "9",
+  "seconds": 4.5,
+  "tokens": 324,
+  "reply": "The farmer starts with 17 sheep. The phrase \"all but 9 run away\" means that 9 sheep did not run away, while the rest (17 - 9 = 8) did. Therefore, the number of sheep remaining is 9.\n\nANSWER: 9"
+ },
+ {
+  "id": "clock",
+  "ok": true,
+  "answer": "130",
+  "expected": "130",
+  "seconds": 16.8,
+  "tokens": 2100,
+  "reply": "To find the smaller angle between the hour hand and the minute hand of a clock at 3:40, we can determine the position of each hand in degrees from the 12 o'clock position.\n\n1.  **Position of the minute hand:**\n    The minute hand moves 360 degrees in 60 minutes, which means it moves $360 / 60 = 6$ degrees per minute.\n    At 40 minutes, the position of the minute hand is:\n    $$40 \\text{ minutes} \\times 6^\\circ/\\text{minute} = 240^\\circ$$\n\n2.  **Position of the hour hand:**\n    The hour hand moves 360 degrees in 12 hours, which means it moves $360 / 12 = 30$ degrees per hour.\n    Additionally, the hour hand moves as the minutes pass. Since it moves 30 degrees in 60 minutes, its speed is $30 / 60 = 0.5$ degrees per minute.\n    At 3:40, the position of the hour hand is:\n    $$(3 \\text{ hours} \\times 30^\\circ/\\text{hour}) + (40 \\text{ minutes} \\times 0.5^\\circ/\\text{minute})$$\n    $$= 90^\\circ + 20^\\circ = 110^\\circ$$\n\n3.  **Calculate the angle between the hands:**\n    The difference between the two positions is:\n    $$|240^\\circ - 110^\\circ| = 130^\\circ$$\n\n4.  **Check if it is the smaller angle:**\n    The two angles formed by the hands are $130^\\circ$ and $360^\\circ - 130^\\circ = 230^\\circ$.\n    The smaller angle is $130^\\circ$.\n\nAlternatively, using the formula for the angle between the hands:\n$$\\text{Angle} = |30h - 5.5m|$$\nwhere $h$ is the hour and $m$ is the minutes.\n$$\\text{Angle} = |30(3) - 5.5(40)|$$\n$$\\text{Angle} = |90 - 220|$$\n$$\\text{Angle} = |-130| = 130^\\circ$$\n\nANSWER: 130"
+ },
+ {
+  "id": "gear",
+  "ok": true,
+  "answer": "100",
+  "expected": "100",
+  "seconds": 18.0,
+  "tokens": 2373,
+  "reply": "To find the speed of gear D, we need to calculate the rotation speed through each stage of the gear train.\n\n1.  **First Stage: Gear A drives Gear B**\n    Gear A has 20 teeth ($N_A = 20$) and rotates at 900 rpm ($\\omega_A = 900$).\n    Gear B has 60 teeth ($N_B = 60$).\n    The relationship between the speeds of two meshed gears is:\n    $$\\omega_B = \\omega_A \\times \\left(\\frac{N_A}{N_B}\\right)$$\n    $$\\omega_B = 900 \\times \\left(\\frac{20}{60}\\right) = 900 \\times \\frac{1}{3} = 300 \\text{ rpm}$$\n\n2.  **Second Stage: Gear B and Gear C are on the same shaft**\n    Since Gear B and Gear C are on the same shaft, they rotate at the same speed.\n    Gear C has 15 teeth ($N_C = 15$).\n    $$\\omega_C = \\omega_B = 300 \\text{ rpm}$$\n\n3.  **Third Stage: Gear C drives Gear D**\n    Gear C (15 teeth) drives Gear D (45 teeth).\n    The relationship between the speeds of these two meshed gears is:\n    $$\\omega_D = \\omega_C \\times \\left(\\frac{N_C}{N_D}\\right)$$\n    $$\\omega_D = 300 \\times \\left(\\frac{15}{45}\\right) = 300 \\times \\frac{1}{3} = 100 \\text{ rpm}$$\n\nAlternatively, we can calculate the total gear ratio:\n$$\\text{Total Gear Ratio} = \\frac{N_B}{N_A} \\times \\frac{N_D}{N_C} = \\frac{60}{20} \\times \\frac{45}{15} = 3 \\times 3 = 9$$\n$$\\text{Output Speed} = \\frac{\\text{Input Speed}}{\\text{Total Gear Ratio}} = \\frac{900}{9} = 100 \\text{ rpm}$$\n\nANSWER: 100"
+ }
+]

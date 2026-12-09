@@ -1,0 +1,9 @@
+{
+ "gif": "scene_landscape.gif",
+ "fps": 8.5,
+ "seconds": 7.1,
+ "errors": [],
+ "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "detail": 43.6,
+ "motion": 7.15
+}

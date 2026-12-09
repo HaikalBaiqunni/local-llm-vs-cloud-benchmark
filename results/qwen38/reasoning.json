@@ -1,0 +1,110 @@
+[
+ {
+  "id": "riddle_id",
+  "ok": true,
+  "answer": "Budi",
+  "expected": "['budi']",
+  "seconds": 62.7,
+  "tokens": 290,
+  "reply": "Kalimat “Ibu Budi punya tiga anak” mengisyaratkan bahwa Budi adalah salah satu anaknya. Karena anak pertama bernama Januari dan anak kedua bernama Februari, maka nama anak ketiga adalah Budi.\n\nANSWER: Budi"
+ },
+ {
+  "id": "bat_ball",
+  "ok": true,
+  "answer": "15",
+  "expected": "[15, 0.15]",
+  "seconds": 5.8,
+  "tokens": 204,
+  "reply": "Let the pen cost \\(x\\) cents. Then the notebook costs \\(x + 100\\) cents.\n\nTogether:\n\\[\nx + (x + 100) = 130\n\\]\n\\[\n2x + 100 = 130\n\\]\n\\[\n2x = 30\n\\]\n\\[\nx = 15\n\\]\n\nSo the pen costs 15 cents.\n\nANSWER: 15"
+ },
+ {
+  "id": "weekday",
+  "ok": true,
+  "answer": "Thursday",
+  "expected": "['thursday']",
+  "seconds": 5.9,
+  "tokens": 189,
+  "reply": "100 days is the same as adding \\(100 \\bmod 7 = 2\\) days to Tuesday, because \\(98 = 14 \\times 7\\).  \nTuesday + 2 days = Thursday.\n\nANSWER: Thursday"
+ },
+ {
+  "id": "letters",
+  "ok": true,
+  "answer": "6",
+  "expected": "6",
+  "seconds": 7.9,
+  "tokens": 308,
+  "reply": "The word “strawberry” has three r’s, and the word “raspberry” also has three r’s.\n\n3 + 3 = 6\n\nANSWER: 6"
+ },
+ {
+  "id": "boxes",
+  "ok": true,
+  "answer": "Mixed",
+  "expected": "['mixed']",
+  "seconds": 10.2,
+  "tokens": 421,
+  "reply": "Since every label is wrong, the box labeled “Mixed” cannot actually be mixed. Drawing an apple from it means that box must contain Apples. That leaves Oranges and Mixed for the boxes labeled “Apples” and “Oranges.” The box labeled “Oranges” cannot contain Oranges, so it must contain Mixed.\n\nANSWER: Mixed"
+ },
+ {
+  "id": "sum_3_5",
+  "ok": true,
+  "answer": "9368",
+  "expected": "9368",
+  "seconds": 11.5,
+  "tokens": 628,
+  "reply": "To find the sum of all integers from 1 to 200 that are divisible by 3 or by 5, use inclusion-exclusion.\n\n- Sum of multiples of 3 up to 200:  \n  There are \\(\\lfloor 200/3 \\rfloor = 66\\) multiples.  \n  \\[\n  3(1+2+\\cdots+66)=3\\cdot \\frac{66\\cdot 67}{2}=6633\n  \\]\n\n- Sum of multiples of 5 up to 200:  \n  There are \\(\\lfloor 200/5 \\rfloor = 40\\) multiples.  \n  \\[\n  5(1+2+\\cdots+40)=5\\cdot \\frac{40\\cdot 41}{2}=4100\n  \\]\n\n- Sum of multiples of both 3 and 5, i.e., multiples of 15:  \n  There are \\(\\lfloor 200/15 \\rfloor = 13\\) multiples.  \n  \\[\n  15(1+2+\\cdots+13)=15\\cdot \\frac{13\\cdot 14}{2}=1365\n  \\]\n\nSo the desired sum is:\n\\[\n6633 + 4100 - 1365 = 9368\n\\]\n\nANSWER: 9368"
+ },
+ {
+  "id": "thermal",
+  "ok": true,
+  "answer": "2.4 mm",
+  "expected": "2.4",
+  "seconds": 8.5,
+  "tokens": 405,
+  "reply": "The length change is\n\n\\[\n\\Delta L = \\alpha L_0 \\Delta T\n\\]\n\nwith  \n\\(\\alpha = 12\\times10^{-6}\\,^\\circ\\text{C}^{-1}\\), \\(L_0 = 2.000\\,\\text{m}\\), and \\(\\Delta T = 120 - 20 = 100\\,^\\circ\\text{C}\\).\n\n\\[\n\\Delta L = (12\\times10^{-6})(2.000)(100) = 0.0024\\,\\text{m} = 2.4\\,\\text{mm}\n\\]\n\nANSWER: 2.4 mm"
+ },
+ {
+  "id": "dice",
+  "ok": true,
+  "answer": "3/4",
+  "expected": "3/4",
+  "seconds": 5.8,
+  "tokens": 188,
+  "reply": "The product is even unless both dice show odd numbers. Each die has 3 odd outcomes out of 6, so the probability both are odd is \\((1/2)(1/2)=1/4\\). Therefore, the probability the product is even is \\(1-1/4=3/4\\).\n\nANSWER: 3/4"
+ },
+ {
+  "id": "ages",
+  "ok": true,
+  "answer": "Bob",
+  "expected": "['bob']",
+  "seconds": 5.2,
+  "tokens": 159,
+  "reply": "Dave is older than Alice, and Alice is older than Bob, while Carol is younger than Bob. So the order from oldest to youngest is Dave, Alice, Bob, Carol. The second youngest is Bob.\n\nANSWER: Bob"
+ },
+ {
+  "id": "sheep",
+  "ok": true,
+  "answer": "9",
+  "expected": "9",
+  "seconds": 5.1,
+  "tokens": 153,
+  "reply": "All but 9 means 9 remain.\n\nANSWER: 9"
+ },
+ {
+  "id": "clock",
+  "ok": true,
+  "answer": "130",
+  "expected": "130",
+  "seconds": 8.8,
+  "tokens": 401,
+  "reply": "At 3:40, the minute hand is at \\(40 \\times 6^\\circ = 240^\\circ\\) from 12 o'clock.  \nThe hour hand has moved past 3 by \\(40 \\times 0.5^\\circ = 20^\\circ\\), so it is at \\(90^\\circ + 20^\\circ = 110^\\circ\\).\n\nThe angle between them is:\n\\[\n|240^\\circ - 110^\\circ| = 130^\\circ\n\\]\n\nANSWER: 130"
+ },
+ {
+  "id": "gear",
+  "ok": true,
+  "answer": "100",
+  "expected": "100",
+  "seconds": 10.1,
+  "tokens": 465,
+  "reply": "Gear A drives gear B, so the speed ratio is inverse to the tooth ratio:\n\n\\[\n\\omega_B = \\omega_A \\cdot \\frac{T_A}{T_B}\n= 900 \\cdot \\frac{20}{60}\n= 300 \\text{ rpm}\n\\]\n\nGear C is on the same shaft as gear B, so:\n\n\\[\n\\omega_C = 300 \\text{ rpm}\n\\]\n\nGear C drives gear D:\n\n\\[\n\\omega_D = \\omega_C \\cdot \\frac{T_C}{T_D}\n= 300 \\cdot \\frac{15}{45}\n= 100 \\text{ rpm}\n\\]\n\nANSWER: 100"
+ }
+]

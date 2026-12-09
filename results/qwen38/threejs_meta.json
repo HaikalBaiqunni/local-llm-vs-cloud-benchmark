@@ -1,0 +1,27 @@
+{
+ "landscape": {
+  "seconds": 240.1,
+  "tokens": 12940,
+  "reasoning_tokens": 8050,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 13105,
+  "note": "capped attempt 2 shown; uncapped run produced no code"
+ },
+ "engine": {
+  "seconds": 419.7,
+  "tokens": 20844,
+  "reasoning_tokens": 14926,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 16234
+ },
+ "landscape_uncapped_failed": {
+  "seconds": 656.5,
+  "tokens": 30000,
+  "reasoning_tokens": 29345,
+  "finish_reason": "length",
+  "html_saved": false,
+  "html_chars": 0
+ }
+}

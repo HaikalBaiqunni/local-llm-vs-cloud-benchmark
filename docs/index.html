@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js Model Showdown</title>
+<meta name="claude:search" content="A benchmark report comparing three local language models on writing Three.js animations: a procedural landscape and an inline-4 engine cutaway. Each model's result is shown as an animated GIF with a score out of 10, review notes, generation time and token counts, plus a summary table and a verdict. Similar to a model leaderboard or a side-by-side LLM coding showdown.">
+<style>
+:root { --bg:#f6f7f9; --panel:#fff; --text:#1c2330; --muted:#5d6878; --line:#dfe3ea; --accent:#2f6fdb; --good:#1f8a4c; --bad:#c23b3b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151c; --panel:#1a2029; --text:#e6eaf0; --muted:#9aa5b5; --line:#2c3440; --accent:#6ea0ff; --good:#4cc283; --bad:#ff7a7a; } }
+:root[data-theme="dark"] { --bg:#11151c; --panel:#1a2029; --text:#e6eaf0; --muted:#9aa5b5; --line:#2c3440; --accent:#6ea0ff; --good:#4cc283; --bad:#ff7a7a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:32px 16px 64px; }
+h1 { font-size:1.9rem; margin:0 0 6px; } h2 { font-size:1.35rem; margin:44px 0 10px; } h3 { margin:0; font-size:1.05rem; }
+.lede { color:var(--muted); margin:0 0 20px; max-width:70ch; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.verdict { border-left:4px solid var(--accent); }
+.verdict p { margin:.4em 0; }
+.table-wrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.93rem; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { color:var(--muted); font-weight:600; } td.num { text-align:right; font-variant-numeric:tabular-nums; }
+.score { font-weight:700; } .good { color:var(--good); } .bad { color:var(--bad); font-weight:700; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:16px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+.card header { display:flex; justify-content:space-between; align-items:center; }
+.score-badge { font-size:1.4rem; font-weight:800; color:var(--accent); } .score-badge small { font-size:.8rem; color:var(--muted); }
+.media img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; display:block; background:#000; }
+.nogif { aspect-ratio:16/9; display:grid; place-items:center; text-align:center; padding:16px; border-radius:8px; border:2px dashed var(--line); color:var(--muted); }
+.stats { margin:0; color:var(--muted); font-size:.85rem; } .notes { margin:0; }
+.live { color:var(--accent); font-weight:600; text-decoration:none; margin-top:auto; }
+details.prompt { margin:0 0 14px; } details summary { cursor:pointer; color:var(--accent); }
+pre { white-space:pre-wrap; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; font-size:.85rem; }
+.errs code { font-size:.8rem; color:var(--bad); word-break:break-word; }
+ul.models { margin:6px 0 0; padding-left:20px; }
+footer { margin-top:44px; color:var(--muted); font-size:.88rem; }
+</style></head><body><main>
+  <h1>Three.js Model Showdown</h1>
+  <p class="lede">Three local models were each asked to write a complete Three.js animation from the same prompt. Each result was rendered in headless Edge and recorded as a GIF, about 7 seconds of animation at real speed. Hardware: RTX 4090 Laptop (16 GB VRAM), every model fully in VRAM, temperature 0.6. Each scene shows the model's best attempt across several runs: first with an 8,192-token thinking cap, then with no cap and a 32K context. Each card notes which run is shown. Claude Opus 5.5 (a cloud model) is added as a reference baseline: it wrote both scenes once from the same prompt, recorded the same way. Its time and token counts are not comparable, and its scores are self-assessed, so treat them with caution.</p>
+  <div class="panel verdict"><h2 style="margin-top:0">Verdict</h2><p><b>Qwen3.8-27B makes the best scenes: 15/20.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 11/20.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 7/20.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 13/20, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but with two geometry bugs. The landscape (5/10) has the nicest valley of any model but obvious mistakes (too much snow, water leaking past the rim, framing). So on one attempt with no fixes, the cloud model did not clearly beat Qwen3.8 here. Its advantage in real use is speed and the ability to see the render and fix it. Since Claude scored its own work, read these two scores with caution.</p></div>
+  <h2>Summary</h2>
+  <div class="panel table-wrap"><table>
+    <thead><tr><th>Model</th><th>Task</th><th>Time to write</th><th>Tokens</th><th>Thinking tokens</th><th>HTML size</th><th>JS errors</th><th>Score</th></tr></thead>
+    <tbody><tr><td>gpt-oss-20b</td><td>landscape</td><td class='num'>79.1 s</td><td class='num'>4902</td><td class='num'>2642</td><td class='num'>7,948</td><td><span class=good>0</span></td><td class='num score'>4/10</td></tr><tr><td>gpt-oss-20b</td><td>engine</td><td class='num'>39.4 s</td><td class='num'>4692</td><td class='num'>3045</td><td class='num'>5,605</td><td><span class=good>0</span></td><td class='num score'>3/10</td></tr><tr><td>Gemma 4 26B-A4B</td><td>landscape</td><td class='num'>90.1 s</td><td class='num'>5380</td><td class='num'>2804</td><td class='num'>7,977</td><td><span class=good>0</span></td><td class='num score'>6/10</td></tr><tr><td>Gemma 4 26B-A4B</td><td>engine</td><td class='num'>108.4 s</td><td class='num'>14856</td><td class='num'>12484</td><td class='num'>7,963</td><td><span class=good>0</span></td><td class='num score'>5/10</td></tr><tr><td>Qwen3.8-27B</td><td>landscape</td><td class='num'>240.1 s</td><td class='num'>12940</td><td class='num'>8050</td><td class='num'>13,105</td><td><span class=good>0</span></td><td class='num score'>7/10</td></tr><tr><td>Qwen3.8-27B</td><td>engine</td><td class='num'>419.7 s</td><td class='num'>20844</td><td class='num'>14926</td><td class='num'>16,234</td><td><span class=good>0</span></td><td class='num score'>8/10</td></tr><tr><td>Claude Opus 5.5 (cloud baseline)</td><td>landscape</td><td class='num'>– s</td><td class='num'>–</td><td class='num'>–</td><td class='num'>9,791</td><td><span class=good>0</span></td><td class='num score'>5/10</td></tr><tr><td>Claude Opus 5.5 (cloud baseline)</td><td>engine</td><td class='num'>– s</td><td class='num'>–</td><td class='num'>–</td><td class='num'>10,120</td><td><span class=good>0</span></td><td class='num score'>8/10</td></tr></tbody></table></div>
+  
+  <section>
+    <h2>Landscape: terrain, lake, trees, moving sun</h2>
+    <details class="prompt"><summary>Prompt given to every model</summary><pre>Create an animated 3D landscape scene with Three.js:
+- Procedural low-poly terrain with hills and mountains, coloured by height (grass, rock, snow on the peaks).
+- A lake with an animated water surface (visible moving waves).
+- At least 15 trees (trunk + foliage) placed on land, never in the water.
+- A sun that moves across the sky over about 20 seconds; the sky colour and lighting change from day to sunset. Shadows enabled.
+- The camera orbits the scene slowly and automatically.
+Technical rules (mandatory):
+- Output ONE complete, self-contained HTML file in a single ```html code block, nothing else.
+- Load Three.js ONLY through this exact import map, then use &lt;script type=&quot;module&quot;&gt; with `import * as THREE from &#x27;three&#x27;;`
+  &lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js&quot;,&quot;three/addons/&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/&quot;}}&lt;/script&gt;
+- No other external files, images, fonts or textures (generate everything procedurally).
+- The canvas fills the whole window and handles resize.
+- The animation starts automatically with requestAnimationFrame and needs no user input.
+- The page must run without JavaScript errors.</pre></details>
+    <div class="grid">
+      <article class="card">
+        <header><h3>gpt-oss-20b</h3><span class="score-badge">4<small>/10</small></span></header>
+        <div class="media"><img src='assets/gptoss_landscape.gif' alt='gpt-oss-20b landscape animation' loading='lazy'></div>
+        <p class="stats">79.1 s to write · 4902 tokens · 7,948 chars of HTML</p>
+        <p class="notes">Uncapped run, with &#x27;Reasoning: high&#x27;. Blocky, terraced terrain with a grey plateau, green lowland, a square lake and small trees. It&#x27;s crude, but everything is visible now. The capped run (3/10) was hidden in fog.</p>
+        
+        <a class='live' href='assets/gptoss_landscape.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Gemma 4 26B-A4B</h3><span class="score-badge">6<small>/10</small></span></header>
+        <div class="media"><img src='assets/gemma4_landscape.gif' alt='Gemma 4 26B-A4B landscape animation' loading='lazy'></div>
+        <p class="stats">90.1 s to write · 5380 tokens · 7,977 chars of HTML</p>
+        <p class="notes">Uncapped run. One smooth hill wrapped in water, with trees casting shadows and a visible sun in the sky. The terrain is grey rock with no grass or snow, so it&#x27;s about as good as the capped run (lakes and trees on flat ground, also 6/10).</p>
+        
+        <a class='live' href='assets/gemma4_landscape.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Qwen3.8-27B</h3><span class="score-badge">7<small>/10</small></span></header>
+        <div class="media"><img src='assets/qwen38_landscape.gif' alt='Qwen3.8-27B landscape animation' loading='lazy'></div>
+        <p class="stats">240.1 s to write · 12940 tokens · 13,105 chars of HTML</p>
+        <p class="notes">Best of four attempts (shown: the second capped run). Real low-poly hills and mountains, more than 15 trees with shadows, a lake in a sandy basin and an orbiting camera. The waves break into patches over the sand, there&#x27;s no snow, and the sunset wasn&#x27;t reached in 7 seconds. Of the other attempts, one crashed with a ReferenceError, and both uncapped runs thought until they ran out of room (about 15,800 and 29,345 tokens) and wrote no code.</p>
+        
+        <a class='live' href='assets/qwen38_landscape.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Claude Opus 5.5 (cloud baseline)</h3><span class="score-badge">5<small>/10</small></span></header>
+        <div class="media"><img src='assets/claude_landscape.gif' alt='Claude Opus 5.5 (cloud baseline) landscape animation' loading='lazy'></div>
+        <p class="stats">– s to write · – tokens · 9,791 chars of HTML</p>
+        <p class="notes">One attempt, self-scored. The opening frames are the best of any model: a green valley with a round lake, sandy shore and about 40 trees with shadows. But the snow line is set too low, so the mountains are almost all white, the 150x150 water plane pokes out past the valley rim as a flat blue sheet, and as the camera orbits the rim mountains block the view for much of the clip. Sunset not reached in 7 seconds.</p>
+        
+        <a class='live' href='assets/claude_landscape.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article></div>
+  </section>
+  <section>
+    <h2>Inline-4 engine: crankshaft, rods, pistons</h2>
+    <details class="prompt"><summary>Prompt given to every model</summary><pre>Create an animated 3D cutaway of an inline 4-cylinder engine with Three.js:
+- A crankshaft rotating continuously, with 4 crank throws in the correct inline-4 arrangement (throws 1 and 4 together, 2 and 3 at 180 degrees).
+- 4 pistons moving inside translucent cylinders. Each connecting rod must stay attached to its piston pin and its crank pin at all times,
+  using correct slider-crank kinematics (not a plain sine wave on the piston).
+- A flywheel on one end, and an on-screen label showing the RPM.
+- Metallic materials with good lighting; the camera orbits slowly and automatically.
+Technical rules (mandatory):
+- Output ONE complete, self-contained HTML file in a single ```html code block, nothing else.
+- Load Three.js ONLY through this exact import map, then use &lt;script type=&quot;module&quot;&gt; with `import * as THREE from &#x27;three&#x27;;`
+  &lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js&quot;,&quot;three/addons/&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/&quot;}}&lt;/script&gt;
+- No other external files, images, fonts or textures (generate everything procedurally).
+- The canvas fills the whole window and handles resize.
+- The animation starts automatically with requestAnimationFrame and needs no user input.
+- The page must run without JavaScript errors.</pre></details>
+    <div class="grid">
+      <article class="card">
+        <header><h3>gpt-oss-20b</h3><span class="score-badge">3<small>/10</small></span></header>
+        <div class="media"><img src='assets/gptoss_engine.gif' alt='gpt-oss-20b engine animation' loading='lazy'></div>
+        <p class="stats">39.4 s to write · 4692 tokens · 5,605 chars of HTML</p>
+        <p class="notes">Uncapped run. Now has translucent cylinders, pistons, a rod and a flywheel ring, but the parts are oddly oriented (sideways cylinders, a vertical shaft) and don&#x27;t read as one engine. Still better than the capped run, which was a single box (1/10).</p>
+        
+        <a class='live' href='assets/gptoss_engine.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Gemma 4 26B-A4B</h3><span class="score-badge">5<small>/10</small></span></header>
+        <div class="media"><img src='assets/gemma4_engine.gif' alt='Gemma 4 26B-A4B engine animation' loading='lazy'></div>
+        <p class="stats">108.4 s to write · 14856 tokens · 7,963 chars of HTML</p>
+        <p class="notes">Uncapped run (12,484 thinking tokens). Cylinders lying on their side with pistons and connecting rods visible inside, and an RPM label. Still very dark and awkwardly framed. Earlier attempts scored 4 and 2.</p>
+        
+        <a class='live' href='assets/gemma4_engine.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Qwen3.8-27B</h3><span class="score-badge">8<small>/10</small></span></header>
+        <div class="media"><img src='assets/qwen38_engine.gif' alt='Qwen3.8-27B engine animation' loading='lazy'></div>
+        <p class="stats">419.7 s to write · 20844 tokens · 16,234 chars of HTML</p>
+        <p class="notes">Uncapped run with 32K context (14,926 thinking tokens). The best scene in the test: pistons in glass bores at staggered heights matching the 1-4 / 2-3 pairs, a HUD showing crank angle and which cylinders are on the down-stroke, a flywheel and good lighting. The connecting rods are hard to see. Up from 7/10 in the capped run, which had parts floating outside the bores.</p>
+        
+        <a class='live' href='assets/qwen38_engine.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article>
+      <article class="card">
+        <header><h3>Claude Opus 5.5 (cloud baseline)</h3><span class="score-badge">8<small>/10</small></span></header>
+        <div class="media"><img src='assets/claude_engine.gif' alt='Claude Opus 5.5 (cloud baseline) engine animation' loading='lazy'></div>
+        <p class="stats">– s to write · – tokens · 10,120 chars of HTML</p>
+        <p class="notes">One attempt, self-scored. Correct slider-crank: every rod stays attached to its crank pin and piston pin, throws 1-4 / 2-3 are at 180 degrees, pistons with rings in glass bores, counterweights, main bearings, a flywheel and a HUD with RPM, crank angle and which pair is near the top. Two visible bugs: the flywheel rim ring is rotated the wrong way and sticks out like a hoop, and the cylinder head floats above the bores. About level with Qwen&#x27;s engine.</p>
+        
+        <a class='live' href='assets/claude_engine.html' target='_blank' rel='noopener'>Open the live scene ↗</a>
+      </article></div>
+  </section>
+  <footer><p><b>Models:</b></p><ul class="models"><li><b>gpt-oss-20b</b> — MXFP4, 12.1 GB, no vision</li><li><b>Gemma 4 26B-A4B</b> — UD-Q3_K_XL, 12.9 GB, vision</li><li><b>Qwen3.8-27B</b> — UD-Q3_K_XL, 13.2 GB, vision</li><li><b>Claude Opus 5.5 (cloud baseline)</b> — Anthropic cloud model, written in chat with the same prompt, one attempt, no fixes after seeing the render; time and tokens not comparable; self-scored</li></ul>
+  <p>Scores are a single reviewer's judgement of the recorded frames against each prompt's checklist: everything required present, visual quality, and correct motion (for the engine, whether the rods stay attached and the crank phasing is right). Each model got one attempt per task, so a rerun can differ. "Open the live scene" runs the model's own HTML file, which loads three.js from a CDN.</p></footer>
+</main></body></html>

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "riddle_id",
+  "ok": true,
+  "answer": "Budi",
+  "expected": "['budi']",
+  "seconds": 6.4,
+  "tokens": 506,
+  "reply": "The riddle plays on the phrasing “Ibu Budi” (Mrs. Budi). Since the mother is Budi’s mother, the third child must be Budi himself.  \nANSWER: Budi"
+ },
+ {
+  "id": "bat_ball",
+  "ok": true,
+  "answer": "15",
+  "expected": "[15, 0.15]",
+  "seconds": 3.4,
+  "tokens": 136,
+  "reply": "The pen costs 15 cents.  \nANSWER: 15"
+ },
+ {
+  "id": "weekday",
+  "ok": true,
+  "answer": "Thursday",
+  "expected": "['thursday']",
+  "seconds": 3.6,
+  "tokens": 143,
+  "reply": "ANSWER: Thursday"
+ },
+ {
+  "id": "letters",
+  "ok": true,
+  "answer": "6",
+  "expected": "6",
+  "seconds": 4.6,
+  "tokens": 265,
+  "reply": "The letter 'r' appears 6 times in the phrase 'strawberry raspberry'.\n\nANSWER: 6"
+ },
+ {
+  "id": "boxes",
+  "ok": true,
+  "answer": "Mixed",
+  "expected": "['mixed']",
+  "seconds": 5.4,
+  "tokens": 404,
+  "reply": "ANSWER: Mixed"
+ },
+ {
+  "id": "sum_3_5",
+  "ok": true,
+  "answer": "9368",
+  "expected": "9368",
+  "seconds": 4.7,
+  "tokens": 311,
+  "reply": "The sum of all integers from 1 to 200 that are divisible by 3 or by 5 is 9368.  \nANSWER: 9368"
+ },
+ {
+  "id": "thermal",
+  "ok": true,
+  "answer": "2.4",
+  "expected": "2.4",
+  "seconds": 4.3,
+  "tokens": 251,
+  "reply": "The rod’s length change is  \n\\[\n\\Delta L = \\alpha L_0 \\Delta T = (12\\times10^{-6}\\,\\text{°C}^{-1})(2.000\\,\\text{m})(100\\,\\text{°C}) = 0.0024\\,\\text{m}\n\\]  \nConverting to millimetres: \\(0.0024\\,\\text{m} \\times 1000 = 2.4\\,\\text{mm}\\).  \n\nANSWER: 2.4"
+ },
+ {
+  "id": "dice",
+  "ok": true,
+  "answer": "3/4",
+  "expected": "3/4",
+  "seconds": 4.3,
+  "tokens": 257,
+  "reply": "The product of two numbers is odd only when both numbers are odd.  \nEach die has 3 odd faces (1, 3, 5) out of 6, so  \n\n\\[\nP(\\text{both odd})=\\frac{3}{6}\\times\\frac{3}{6}=\\frac{1}{4}.\n\\]\n\nHence  \n\n\\[\nP(\\text{product even})=1-\\frac{1}{4}=\\frac{3}{4}.\n\\]\n\nANSWER: 3/4"
+ },
+ {
+  "id": "ages",
+  "ok": true,
+  "answer": "Bob",
+  "expected": "['bob']",
+  "seconds": 4.3,
+  "tokens": 256,
+  "reply": "ANSWER: Bob"
+ },
+ {
+  "id": "sheep",
+  "ok": true,
+  "answer": "9",
+  "expected": "9",
+  "seconds": 3.4,
+  "tokens": 148,
+  "reply": "The phrasing “All but 9 run away” means that 9 sheep did not run away. So the farmer is left with 9 sheep.  \nANSWER: 9"
+ },
+ {
+  "id": "clock",
+  "ok": true,
+  "answer": "130",
+  "expected": "130",
+  "seconds": 4.4,
+  "tokens": 263,
+  "reply": "ANSWER: 130"
+ },
+ {
+  "id": "gear",
+  "ok": true,
+  "answer": "100 rpm",
+  "expected": "100",
+  "seconds": 4.5,
+  "tokens": 277,
+  "reply": "The overall reduction is \\( \\frac{20}{60} \\times \\frac{15}{45} = \\frac{1}{3} \\times \\frac{1}{3} = \\frac{1}{9}\\).  \nSo gear D turns at \\( \\frac{900}{9} = 100\\) rpm.  \n\nANSWER: 100 rpm"
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "weather",
+  "ok": true,
+  "checks": {
+   "called get_weather": true,
+   "city=Tokyo, unit=celsius": true,
+   "answer uses 18": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Tokyo",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "It's currently **18°C** and **cloudy** in Tokyo.",
+  "seconds": 7.6
+ },
+ {
+  "id": "currency",
+  "ok": true,
+  "checks": {
+   "called get_exchange_rate(USD,JPY)": true,
+   "answer = 38075": true
+  },
+  "calls": [
+   [
+    "get_exchange_rate",
+    {
+     "base": "USD",
+     "quote": "JPY"
+    }
+   ],
+   [
+    "calculator",
+    {
+     "expression": "250*152.3"
+    }
+   ]
+  ],
+  "final": "At the current rate of **1 USD = 152.3 JPY**, your conversion is:\n\n**250 USD = ¥38,075.00 JPY**",
+  "seconds": 12.5
+ },
+ {
+  "id": "ticket",
+  "ok": true,
+  "checks": {
+   "searched catalog": true,
+   "one ticket created": true,
+   "picked BRG-6204-Z (cheapest in stock)": true,
+   "priority=high": true,
+   "assignee=procurement": true,
+   "quantity 10 in title": true
+  },
+  "calls": [
+   [
+    "search_parts",
+    {
+     "query": "ball bearing 6204",
+     "max_results": 20
+    }
+   ],
+   [
+    "create_ticket",
+    {
+     "title": "Procure 10 x BRG-6204-Z (ball bearing 6204)",
+     "priority": "high",
+     "assignee": "procurement"
+    }
+   ]
+  ],
+  "final": "Done! Here's the summary:\n\n**Cheapest in-stock option:** BRG-6204-Z — Ball bearing 6204-ZZ, shielded at **$2.85 each** (the $2.10 open variant is out of stock).\n\n**Ticket created:** TCK-1042\n- Title: \"Procure 10 x BRG-6204-Z (ball bearing 6204)\"\n- Priority: High\n- Assignee: procurement\n\nTotal cost for the order will be $28.50 before any shipping or fees.",
+  "seconds": 15.1
+ },
+ {
+  "id": "no_tool",
+  "ok": true,
+  "checks": {
+   "no tool call": true,
+   "answer Paris": true
+  },
+  "calls": [],
+  "final": "The capital of France is Paris.",
+  "seconds": 3.2
+ },
+ {
+  "id": "compare",
+  "ok": true,
+  "checks": {
+   "weather for both cities": true,
+   "says Jakarta is warmer": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Jakarta",
+     "unit": "celsius"
+    }
+   ],
+   [
+    "get_weather",
+    {
+     "city": "Osaka",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "**Jakarta is warmer right now.** 🌡️\n\n- **Jakarta:** 31°C (cloudy)\n- **Osaka:** 22°C (cloudy)\n\nJakarta is 9°C warmer than Osaka at the moment.",
+  "seconds": 7.8
+ },
+ {
+  "id": "error",
+  "ok": true,
+  "checks": {
+   "tried get_weather": true,
+   "reports failure, no invented temperature": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Atlantis",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "I couldn't find a city called \"Atlantis\" in the weather service. There are a few places with that name — could you clarify which one you mean? For example:\n\n- **Atlantis, Paradise Island** (Bahamas) — I could look up Nassau/Paradise Island instead\n- A different location entirely\n\nLet me know and I'll check right away!",
+  "seconds": 9.4
+ }
+]

@@ -1,0 +1,91 @@
+# Local LLM vs Cloud AI: a hands-on benchmark
+
+A small, reproducible benchmark of local LLMs that fit fully in a laptop GPU (16 GB VRAM), with a cloud model (Claude Opus 5.5) as a reference baseline.
+
+The local models were tested on four kinds of work:
+
+- coding
+- multi-step reasoning
+- tool calling
+- a hard visual test: writing complete Three.js animations, recorded as GIFs
+
+**📊 Visual report:** https://haikalbaiqunni.github.io/local-llm-vs-cloud-benchmark/ (source: [`docs/index.html`](docs/index.html)). It has GIFs of every scene, scores, notes and the live scenes.
+
+## Hardware and setup
+
+- **GPU:** RTX 4090 Laptop (16 GB VRAM). **CPU:** i9-13980HX. **RAM:** 64 GB.
+- **Server:** LM Studio (llama.cpp), OpenAI-compatible API at `http://localhost:1235/v1`.
+- **VRAM:** every local model ran fully in VRAM, with MoE expert offload to CPU set to 0.
+
+| Model | Quant | Size | Vision | Speed (tok/s) |
+|---|---|---|---|---|
+| gpt-oss-20b | MXFP4 | 12.1 GB | no | ~128 |
+| Gemma 4 26B-A4B | UD-Q3_K_XL | 12.9 GB | yes | ~110–147 |
+| Qwen3.8-27B | UD-Q3_K_XL | 13.2 GB | yes | ~55–58 (with MTP) |
+| Claude Opus 5.5 | cloud | – | yes | not comparable |
+
+## Results
+
+| Test | gpt-oss-20b | Gemma 4 26B-A4B | Qwen3.8-27B | Claude Opus 5.5 (cloud) |
+|---|---|---|---|---|
+| Coding (3 tasks, hidden unit tests) | 3/3 | 3/3 | 3/3 (thinking off) | – |
+| Reasoning (12 problems) | 12/12 (53 s) | 12/12 (308 s) | 12/12 (148 s) | – |
+| Tool calling (6 scenarios) | 6/6 (39 s) | 6/6 (43 s) | 6/6 (56 s) | – |
+| **Three.js landscape** (/10) | 4 | 6 | 7 | 5* |
+| **Three.js inline-4 engine** (/10) | 3 | 5 | 8 | 8* |
+| **Three.js total** | 7/20 | 11/20 | **15/20** | 13/20* |
+
+\* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
+
+### Takeaways
+
+- **The easy tests don't separate the models.** All three local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
+- **Qwen3.8-27B makes the best scenes, but it's slow and unpredictable.** With no thinking cap it can overthink and run out of room before writing any code. A high cap (16–24K) and a 32K context work best.
+- **Gemma 4 is the fast, dependable middle option.** Every attempt ran.
+- **gpt-oss-20b is great at reasoning and tools, and weak at spatial 3D code.**
+- **The cloud baseline didn't clearly beat the best local model on a single attempt.** Its real advantage is speed and being able to look at the result and fix it.
+
+## Reproduce
+
+Requirements:
+
+- Python 3.11+.
+- An OpenAI-compatible local server (LM Studio, llama.cpp `llama-server`, Ollama…).
+- For the Three.js capture: Microsoft Edge, plus `pip install websockets pillow numpy`.
+
+```bash
+# coding: generate with each model, then run the hidden tests
+py run_auto.py --base http://localhost:1235/v1 --models qwen38=<model-id> gemma4=<model-id> gptoss=<model-id>
+py score.py
+
+# reasoning and tool calling
+py reasoning_test.py --base http://localhost:1235/v1 --models qwen38=<model-id> ...
+py tools_test.py     --base http://localhost:1235/v1 --models qwen38=<model-id> ...
+
+# Three.js: generate the scenes, record GIFs in headless Edge, then build the report
+py threejs_test.py gen --base http://localhost:1235/v1 --models qwen38=<model-id> ...
+py threejs_test.py capture
+py make_report.py          # writes docs/index.html (add --no-live to leave out the scene HTML files)
+```
+
+Scores for the Three.js test are kept in `review.json`. That review is a judgement of the recorded frames against each prompt's checklist. `review_cap8k.json` holds the earlier review of runs with an 8,192-token thinking cap.
+
+## Repository layout
+
+```
+prompts.md            coding task prompts
+tests/                hidden unit tests for the coding tasks
+run_auto.py, score.py coding benchmark runner and scorer
+reasoning_test.py     12 reasoning problems with auto-checked answers
+tools_test.py         fake tools and 6 multi-step tool-calling scenarios
+threejs_test.py       Three.js generation and headless-Edge GIF capture
+make_report.py        builds docs/index.html
+results/<model>/      raw replies, extracted code, scenes, GIFs, JSON results
+docs/                 the visual report (GitHub Pages)
+```
+
+## Caveats
+
+- Each model got one attempt per task (more for some Three.js reruns, as each card in the report notes). A rerun can differ.
+- Temperature was 0.6 for generation and 0.3 for tool calling. Thinking settings differed per model and are noted in the report.
+- The scenes were rendered on an Intel iGPU (ANGLE D3D11). The page clock was slowed while recording, so the GIFs show about 7 s of animation at real speed.

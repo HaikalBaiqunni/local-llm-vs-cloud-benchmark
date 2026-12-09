@@ -1,0 +1,43 @@
+{
+ "verdict": "<p><b>Qwen3.8-27B makes the best scenes: 15/20.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 11/20.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 7/20.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 13/20, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but with two geometry bugs. The landscape (5/10) has the nicest valley of any model but obvious mistakes (too much snow, water leaking past the rim, framing). So on one attempt with no fixes, the cloud model did not clearly beat Qwen3.8 here. Its advantage in real use is speed and the ability to see the render and fix it. Since Claude scored its own work, read these two scores with caution.</p>",
+ "gptoss": {
+  "landscape": {
+   "score": 4,
+   "notes": "Uncapped run, with 'Reasoning: high'. Blocky, terraced terrain with a grey plateau, green lowland, a square lake and small trees. It's crude, but everything is visible now. The capped run (3/10) was hidden in fog."
+  },
+  "engine": {
+   "score": 3,
+   "notes": "Uncapped run. Now has translucent cylinders, pistons, a rod and a flywheel ring, but the parts are oddly oriented (sideways cylinders, a vertical shaft) and don't read as one engine. Still better than the capped run, which was a single box (1/10)."
+  }
+ },
+ "gemma4": {
+  "landscape": {
+   "score": 6,
+   "notes": "Uncapped run. One smooth hill wrapped in water, with trees casting shadows and a visible sun in the sky. The terrain is grey rock with no grass or snow, so it's about as good as the capped run (lakes and trees on flat ground, also 6/10)."
+  },
+  "engine": {
+   "score": 5,
+   "notes": "Uncapped run (12,484 thinking tokens). Cylinders lying on their side with pistons and connecting rods visible inside, and an RPM label. Still very dark and awkwardly framed. Earlier attempts scored 4 and 2."
+  }
+ },
+ "qwen38": {
+  "landscape": {
+   "score": 7,
+   "notes": "Best of four attempts (shown: the second capped run). Real low-poly hills and mountains, more than 15 trees with shadows, a lake in a sandy basin and an orbiting camera. The waves break into patches over the sand, there's no snow, and the sunset wasn't reached in 7 seconds. Of the other attempts, one crashed with a ReferenceError, and both uncapped runs thought until they ran out of room (about 15,800 and 29,345 tokens) and wrote no code."
+  },
+  "engine": {
+   "score": 8,
+   "notes": "Uncapped run with 32K context (14,926 thinking tokens). The best scene in the test: pistons in glass bores at staggered heights matching the 1-4 / 2-3 pairs, a HUD showing crank angle and which cylinders are on the down-stroke, a flywheel and good lighting. The connecting rods are hard to see. Up from 7/10 in the capped run, which had parts floating outside the bores."
+  }
+ },
+ "claude": {
+  "landscape": {
+   "score": 5,
+   "notes": "One attempt, self-scored. The opening frames are the best of any model: a green valley with a round lake, sandy shore and about 40 trees with shadows. But the snow line is set too low, so the mountains are almost all white, the 150x150 water plane pokes out past the valley rim as a flat blue sheet, and as the camera orbits the rim mountains block the view for much of the clip. Sunset not reached in 7 seconds."
+  },
+  "engine": {
+   "score": 8,
+   "notes": "One attempt, self-scored. Correct slider-crank: every rod stays attached to its crank pin and piston pin, throws 1-4 / 2-3 are at 180 degrees, pistons with rings in glass bores, counterweights, main bearings, a flywheel and a HUD with RPM, crank angle and which pair is near the top. Two visible bugs: the flywheel rim ring is rotated the wrong way and sticks out like a hoop, and the cylinder head floats above the bores. About level with Qwen's engine."
+  }
+ }
+}

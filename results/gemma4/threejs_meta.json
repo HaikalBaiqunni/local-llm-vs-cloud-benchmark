@@ -1,0 +1,26 @@
+{
+ "landscape": {
+  "seconds": 90.1,
+  "tokens": 5380,
+  "reasoning_tokens": 2804,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 7977
+ },
+ "engine": {
+  "seconds": 108.4,
+  "tokens": 14856,
+  "reasoning_tokens": 12484,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 7963
+ },
+ "engine_attempt2": {
+  "seconds": 143.3,
+  "tokens": 11253,
+  "reasoning_tokens": 8197,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 10412
+ }
+}

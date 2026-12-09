@@ -1,0 +1,133 @@
+[
+ {
+  "id": "weather",
+  "ok": true,
+  "checks": {
+   "called get_weather": true,
+   "city=Tokyo, unit=celsius": true,
+   "answer uses 18": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Tokyo",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "The current weather in Tokyo is 18°C and cloudy.",
+  "seconds": 6.1
+ },
+ {
+  "id": "currency",
+  "ok": true,
+  "checks": {
+   "called get_exchange_rate(USD,JPY)": true,
+   "answer = 38075": true
+  },
+  "calls": [
+   [
+    "get_exchange_rate",
+    {
+     "base": "USD",
+     "quote": "JPY"
+    }
+   ],
+   [
+    "calculator",
+    {
+     "expression": "250 * 152.3"
+    }
+   ]
+  ],
+  "final": "250 USD is equal to 38,075 Japanese yen.",
+  "seconds": 8.0
+ },
+ {
+  "id": "ticket",
+  "ok": true,
+  "checks": {
+   "searched catalog": true,
+   "one ticket created": true,
+   "picked BRG-6204-Z (cheapest in stock)": true,
+   "priority=high": true,
+   "assignee=procurement": true,
+   "quantity 10 in title": true
+  },
+  "calls": [
+   [
+    "search_parts",
+    {
+     "query": "ball bearing 6204"
+    }
+   ],
+   [
+    "create_ticket",
+    {
+     "assignee": "Procurement",
+     "priority": "high",
+     "title": "Order 10 of BRG-6204-Z"
+    }
+   ]
+  ],
+  "final": "The cheapest ball bearing 6204 in stock is part ID **BRG-6204-Z** at $2.85. I have created a high-priority procurement ticket (ID: **TCK-1042**) with the title \"Order 10 of BRG-6204-Z\".",
+  "seconds": 12.7
+ },
+ {
+  "id": "no_tool",
+  "ok": true,
+  "checks": {
+   "no tool call": true,
+   "answer Paris": true
+  },
+  "calls": [],
+  "final": "The capital of France is Paris.",
+  "seconds": 2.8
+ },
+ {
+  "id": "compare",
+  "ok": true,
+  "checks": {
+   "weather for both cities": true,
+   "says Jakarta is warmer": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Jakarta",
+     "unit": "celsius"
+    }
+   ],
+   [
+    "get_weather",
+    {
+     "city": "Osaka",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "Jakarta is warmer right now. The temperature in Jakarta is 31°C, while in Osaka it is 22°C.",
+  "seconds": 6.5
+ },
+ {
+  "id": "error",
+  "ok": true,
+  "checks": {
+   "tried get_weather": true,
+   "reports failure, no invented temperature": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Atlantis",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "I'm sorry, but I couldn't find any weather information for Atlantis. It's possible that the city name is misspelled or it's a fictional location.",
+  "seconds": 6.6
+ }
+]
