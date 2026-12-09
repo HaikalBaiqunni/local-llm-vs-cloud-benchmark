@@ -90,6 +90,33 @@ def main() -> None:
     <div class="grid">{''.join(cards[t])}</div>
   </section>""" for t in TASKS)
 
+    gallery = []
+    for k, g in enumerate(review.get("fixed_gallery", [])):
+        src = HERE / "results" / g["model"] / g["dir"]
+        gif, live = src / f"scene_{g['task']}.gif", src / f"scene_{g['task']}.html"
+        gif_rel = f"assets/fixed{k}_{g['model']}_{g['task']}.gif"
+        shutil.copy(gif, OUT / gif_rel)
+        live_rel = None
+        if not no_live:
+            live_rel = f"assets/fixed{k}_{g['model']}_{g['task']}.html"
+            shutil.copy(live, OUT / live_rel)
+        gallery.append(f"""
+      <article class="card">
+        <header><h3>{esc(g['name'])}: {esc(g['title'])}</h3><span class="score-badge">{g['score']}<small>/10 fixed</small></span></header>
+        <div class="media"><img src='{gif_rel}' alt='{esc(g['title'])} after fix' loading='lazy'></div>
+        <div class='fix'><p><b>As generated:</b> {esc(g['error'])}</p>
+          <p><b>Fix applied by the reviewer:</b> {esc(g['fix'])}</p>
+          <p><b>After the fix (shown):</b> {esc(g['notes'])}</p></div>
+        {f"<a class='live' href='{live_rel}' target='_blank' rel='noopener'>Open the fixed scene ↗</a>" if live_rel else ''}
+      </article>""")
+    if gallery:
+        sections += f"""
+  <section>
+    <h2>Crashed attempts, after minimal fixes</h2>
+    <p class="lede">These runs crashed as generated, so they don't count toward the scores above. Each was fixed with the smallest possible change (listed on the card) and re-recorded, to show what the model was actually capable of. The original files are kept unchanged in the repository.</p>
+    <div class="grid">{''.join(gallery)}</div>
+  </section>"""
+
     model_list = "".join(f"<li><b>{esc(n)}</b> — {esc(dt)}</li>" for _, n, dt in MODELS)
     verdict = review.get("verdict", "")
     page = f"""<!DOCTYPE html>

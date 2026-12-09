@@ -1,5 +1,5 @@
 {
- "verdict": "<p><b>New test, Japanese garden (sakura, falling petals, Mount Fuji, koi pond):</b> Claude 8, Gemma 5, gpt-oss 3, Qwen 1. Qwen failed all seven attempts: it overthought, ran out of room, stopped early, then wrote complete files that broke on garbled characters, and finally (with MTP off) clean code with one wrong import path. With that one path fixed, its scene scores 7/10, and the report shows that fixed version next to the original error. Turning MTP off removed the garbled characters in this one run, which hints that MTP may corrupt long outputs, but one run isn't proof. Gemma and gpt-oss each worked on the first try. This test shows Qwen's weak spot most clearly: great when it lands, but unreliable on long creative code.</p><p><b>Qwen3.8-27B makes the best scenes when it finishes: 16/30 as generated, 22/30 with its one-line garden fix.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 16/30.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 10/30.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 21/30, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but has two geometry bugs. The landscape (5/10) has a nice valley but obvious mistakes (too much snow, water leaking past the rim, framing). The garden (8/10) is the most complete scene in the test. Each was a single attempt with no fixes. The cloud model's clearest edge was consistency: all three scenes ran on the first try, while the best local model swung between 8/10 and a crash. Since Claude scored its own work, read these scores with caution.</p>",
+ "verdict": "<p><b>New test, Japanese garden (sakura, falling petals, Mount Fuji, koi pond):</b> Claude 8, Gemma 5, gpt-oss 3, Qwen 1. Qwen failed all seven attempts: it overthought, ran out of room, stopped early, then wrote complete files that broke on garbled characters, and finally (with MTP off) clean code with one wrong import path. With that one path fixed, its scene scores 7/10, and the report shows that fixed version next to the original error. Turning MTP off removed the garbled characters in this one run, which hints that MTP may corrupt long outputs, but one run isn't proof. Gemma and gpt-oss each worked on the first try. This test shows Qwen's weak spot most clearly: great when it lands, but unreliable on long creative code.</p><p><b>Qwen3.8-27B makes the best scenes when it finishes: 16/30 as generated, 22/30 with its one-line garden fix.</b> Its engine is the standout of the whole test: pistons in glass bores following the correct 1-4 / 2-3 firing pairs, a live crank-angle readout and a flywheel. It also made the only landscape with real hills and mountains. But it is the least predictable: it overthinks. With no thinking cap it thought for 29,345 tokens on the landscape and ran out of room before writing any code. It is also the slowest, at 4–11 minutes per scene.</p><p><b>Crashed attempts, fixed:</b> four more Qwen runs that crashed were repaired with one to three small edits, most of them garbled characters. Fixed, its first landscape attempt scores 8/10, the best landscape in the test, and its garden attempts score 4, 5 and 6. Qwen's raw ability is the highest of the local models. What holds it back is small, mechanical mistakes in long outputs, which a run-and-fix loop would catch in seconds.</p><p><b>Gemma 4 26B-A4B is the dependable middle: 16/30.</b> Every attempt ran. Its scenes cover most of the brief but look plain and dark. It writes each scene in about 1.5–2 minutes.</p><p><b>gpt-oss-20b is the weakest at visual 3D: 10/30.</b> Its pages always run, but the geometry is crude (blocky terrain, oddly oriented engine parts). It is strong at reasoning and tools, not at spatial code.</p><p><b>What more thinking did:</b> removing the 8,192-token Reasoning Budget helped gpt-oss (1→3 and 3→4) and Gemma's engine (4→5), and with a 32K context it helped Qwen's engine (7→8). For Qwen, unlimited thinking can also backfire: give it a large context and a generous output limit, or keep a high cap such as 16K–24K so it is forced to write the code.</p><p><b>Practical takeaway:</b> for visual or creative coding, Qwen3.8 gives the best results when you can wait and retry. Gemma 4 is the safe, fast choice. Keep gpt-oss for reasoning and agent tasks.</p><p><b>Cloud baseline (Claude Opus 5.5): 21/30, self-scored.</b> The engine (8/10) has correct kinematics and is about level with Qwen's best, but has two geometry bugs. The landscape (5/10) has a nice valley but obvious mistakes (too much snow, water leaking past the rim, framing). The garden (8/10) is the most complete scene in the test. Each was a single attempt with no fixes. The cloud model's clearest edge was consistency: all three scenes ran on the first try, while the best local model swung between 8/10 and a crash. Since Claude scored its own work, read these scores with caution.</p>",
  "gptoss": {
   "landscape": {
    "score": 4,
@@ -62,5 +62,51 @@
    "score": 8,
    "notes": "One attempt, self-scored. Snow-capped Fuji filling the background, five branching sakura trees, a torii framing the pond, a red arched bridge, two stone lanterns, stepping stones and a raked gravel circle, with soft shadows. The koi and the falling petals are too small to see clearly, and the blossom clusters look blocky."
   }
- }
+ },
+ "fixed_gallery": [
+  {
+   "model": "qwen38",
+   "name": "Qwen3.8-27B",
+   "task": "landscape",
+   "dir": "fixed/landscape_attempt1",
+   "title": "Landscape, attempt 1 (8,192 cap)",
+   "score": 8,
+   "error": "ReferenceError: i is not defined. The terrain-colour loop header was garbled: for(let f=0;i=f*3;i+=3).",
+   "fix": "One line: for(let f=0,i=0;i<p.count;f++,i+=3).",
+   "notes": "The best landscape of the whole test: a lake basin ringed by snowy low-poly peaks, green slopes with trees, sandy shores, drifting clouds and a \"Daylight / 09:40\" clock HUD with a 20-second day cycle. Better than the 7/10 attempt that ran as written."
+  },
+  {
+   "model": "qwen38",
+   "name": "Qwen3.8-27B",
+   "task": "garden",
+   "dir": "fixed/garden_cap12k",
+   "title": "Japanese garden, 12K cap (MTP on)",
+   "score": 4,
+   "error": "ReferenceError: T is not defined, from a meaningless statement in the petal set-up: st[i].y=rr(.3,6.5)*T.s? st[i].y : st[i].y. Behind it was a second bug: the water vertex shader wrapped a vec4 in vec4(wp,1.0), so the pond shader failed to compile.",
+   "fix": "Two lines: the bogus statement became st[i].y=st[i].y, and vec4(wp,1.0) became wp.",
+   "notes": "Runs. A torii, an arched bridge, stepping stones, lanterns and a gravel bed, but only one of the trees has blossoms, the pond is barely visible and Fuji is a faint shape on the horizon."
+  },
+  {
+   "model": "qwen38",
+   "name": "Qwen3.8-27B",
+   "task": "garden",
+   "dir": "fixed/garden_cap16k",
+   "title": "Japanese garden, 16K cap (MTP on)",
+   "score": 5,
+   "error": "SyntaxError: Invalid or unexpected token. The bridge slope formula had (1-2t) instead of (1-2*t).",
+   "fix": "One character: (1-2t) became (1-2*t).",
+   "notes": "Runs. Blossoming trees with clouds of white petals, a pond with a plank bridge, a gravel square and lanterns in soft morning light. The bridge planks are misaligned with the pond and Fuji is barely in frame."
+  },
+  {
+   "model": "qwen38",
+   "name": "Qwen3.8-27B",
+   "task": "garden",
+   "dir": "fixed/garden_cap18k",
+   "title": "Japanese garden, 18K cap (MTP on)",
+   "score": 6,
+   "error": "SyntaxError: Unexpected token '.', from a garbled number in the petal shape: lineTo(-..06+.0,.5). Behind it were two more bugs: the blossom list was cleared before it was used (so the trees had no canopies), and the water shader read .z from a vec2.",
+   "fix": "Three small edits: lineTo(-.06,.5); moved one tipsAll.length=0 line below the loop that uses it; and changed vec2 p=vW.xz to vec3 p=vW in the water shader.",
+   "notes": "Runs. A warm golden-hour garden on raked gravel with circular rake patterns, a torii, a bridge, lanterns, stepping stones and three large blossom canopies, with Fuji as a dark mountain on the right. Moody and well composed, but Fuji has no visible snow and the pond is hidden behind the bridge."
+  }
+ ]
 }

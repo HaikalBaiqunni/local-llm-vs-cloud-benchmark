@@ -36,7 +36,7 @@ The local models were tested on four kinds of work:
 | **Three.js Japanese garden** (/10) | 3 | 5 | 1 → **7 after a 1-line fix**† | 8* |
 | **Three.js total** | 10/30 | 16/30 | 16/30 (22/30 fixed†) | 21/30* |
 
-† Qwen's garden failed on all 7 attempts. In the last one, the only bug was a wrong import path (`utils/BufferUtils.js` instead of `utils/BufferGeometryUtils.js`). The report shows the scene with that one line fixed, clearly marked, next to the original error, because the point is to see what a local model can produce. The as-generated score stays 1/10. Files: `results/qwen38/scene_garden.html` (original) and `results/qwen38/garden_fixed/` (fixed).
+† Qwen's garden failed on all 7 attempts. In the last one, the only bug was a wrong import path (`utils/BufferUtils.js` instead of `utils/BufferGeometryUtils.js`). The report shows the scene with that one line fixed, clearly marked, next to the original error, because the point is to see what a local model can produce. The as-generated score stays 1/10. Files: `results/qwen38/scene_garden.html` (original) and `results/qwen38/garden_fixed/` (fixed). The report also has a "Crashed attempts, after minimal fixes" section: four more Qwen runs that crashed, each repaired with one to three small edits (mostly garbled characters) and re-recorded. Fixed, Qwen's first landscape attempt scores 8/10, the best landscape in the test. Those files are in `results/qwen38/fixed/`; the originals are unchanged.
 
 \* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
 
@@ -91,4 +91,5 @@ docs/                 the visual report (GitHub Pages)
 
 - Each model got one attempt per task (more for some Three.js reruns, as each card in the report notes). A rerun can differ.
 - Temperature was 0.6 for generation and 0.3 for tool calling. Thinking settings differed per model and are noted in the report.
+- The recorder used to carry JavaScript errors over from the previous page when several scenes were recorded in one run. That is fixed (`Log.clear` before each page). The one case it affected, a fixed Qwen garden that was wrongly shown with the previous scene's shader error, was re-recorded.
 - The scenes were rendered on an Intel iGPU (ANGLE D3D11). The page clock was slowed while recording, so the GIFs show about 7 s of animation at real speed.

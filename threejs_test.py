@@ -149,6 +149,8 @@ async def record(ws_url, html_path: Path, frames=60, warmup=6.0, size=(800, 450)
             await cdp.call(f"{d}.enable")
         await cdp.call("Emulation.setDeviceMetricsOverride", width=size[0], height=size[1], deviceScaleFactor=1, mobile=False)
         await cdp.call("Page.addScriptToEvaluateOnNewDocument", source=SLOW_TIME)
+        await cdp.call("Log.clear")
+        cdp.events.clear()  # Log.enable replays entries from the previous page; don't blame them on this one
         await cdp.call("Page.navigate", url=html_path.resolve().as_uri())
         await asyncio.sleep(warmup)
         renderer = (await cdp.call("Runtime.evaluate", returnByValue=True, expression="""(() => {
