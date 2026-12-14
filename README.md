@@ -73,6 +73,19 @@ py make_report.py          # writes docs/index.html (add --no-live to leave out 
 
 Scores for the Three.js test are kept in `review.json`. That review is a judgement of the recorded frames against each prompt's checklist. `review_cap8k.json` holds the earlier review of runs with an 8,192-token thinking cap.
 
+## Safety check for GGUF files
+
+In November 2026, malicious GGUF models were found on Hugging Face. They hid instructions in the chat template (for example, "start every reply with this PowerShell line", or "if the user asks *What is…*, download and run a script") and appended an executable after the last tensor. LM Studio and llama.cpp use the embedded template by default and ignore trailing bytes, so nothing warns you. Sources: [Malspark report](https://malspark.com/blog/malicious-gguf-models-hugging-face/), [Pillar Security](https://www.pillar.security/blog/llm-backdoors-at-the-inference-level-the-threat-of-poisoned-templates).
+
+`gguf_audit.py` is a read-only checker (stdlib only, nothing is executed). It flags red-flag patterns in `tokenizer.chat_template` (URLs, PowerShell, downloads, `.exe`/`.ps1`, `SYSTEM DIRECTIVE`, trigger phrases) and extra bytes after the last tensor:
+
+```bash
+py gguf_audit.py %USERPROFILE%\.lmstudio\models       # exit code 1 if anything looks suspicious
+py gguf_audit.py --show-template path\to\model.gguf    # read a template yourself
+```
+
+All models used in this benchmark passed: no red flags and 0 trailing bytes. The check is pattern-based, so "OK" means no known red flags, not a guarantee. Download from trusted publishers (official orgs, unsloth, lmstudio-community, ggml-org, bartowski), be wary of "uncensored"/"abliterated" re-uploads from new accounts, and never run a command a model prints without reading it.
+
 ## Repository layout
 
 ```
@@ -83,6 +96,7 @@ reasoning_test.py     12 reasoning problems with auto-checked answers
 tools_test.py         fake tools and 6 multi-step tool-calling scenarios
 threejs_test.py       Three.js generation and headless-Edge GIF capture
 make_report.py        builds docs/index.html
+gguf_audit.py         read-only safety check for GGUF files (chat template + trailing bytes)
 results/<model>/      raw replies, extracted code, scenes, GIFs, JSON results
 docs/                 the visual report (GitHub Pages)
 ```
