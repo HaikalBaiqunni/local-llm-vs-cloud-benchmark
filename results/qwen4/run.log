@@ -1,0 +1,50 @@
+[qwen4] task1 ... 70s, 2969 tokens, ~42 tok/s overall
+[qwen4] task2 ... 50s, 2183 tokens, ~43 tok/s overall
+[qwen4] task3 ... model              task1     task2     task3
+claude           missing   missing   missing
+gemma4               7/7       7/7     23/23
+gptoss               7/7       7/7     23/23
+qwen38               7/7       7/7     19/23
+qwen38_nothink       7/7       7/7     23/23
+qwen4                7/7       7/7     23/23
+216s, 7894 tokens, ~37 tok/s overall
+
+== Scores ==
+
+(tok/s above includes prompt processing and thinking time; read the server log for exact generation speed)
+model              task1     task2     task3
+claude           missing   missing   missing
+gemma4               7/7       7/7     23/23
+gptoss               7/7       7/7     23/23
+qwen38               7/7       7/7     19/23
+qwen38_nothink       7/7       7/7     23/23
+qwen4                7/7       7/7     23/23
+[qwen4] riddle_id  FAIL  answer='Tidak dapat ditentukan — nama anak ketiga tidak disebutkan dalam soal ("Maret" hanyalah tebakan berdasarkan pola)'    15s    386 tok
+[qwen4] bat_ball   PASS  answer='15'                              11s    394 tok
+[qwen4] weekday    PASS  answer='Thursday'                         7s    233 tok
+[qwen4] letters    PASS  answer='6'                                9s    322 tok
+[qwen4] boxes      PASS  answer='Mixed'                            8s    211 tok
+[qwen4] sum_3_5    PASS  answer='9368'                            14s    607 tok
+[qwen4] thermal    PASS  answer='2.4'                             18s    416 tok
+[qwen4] dice       PASS  answer='3/4'                             21s    373 tok
+[qwen4] ages       PASS  answer='Bob'                             22s    160 tok
+[qwen4] sheep      PASS  answer='9'                               13s    163 tok
+[qwen4] clock      PASS  answer='130'                             15s    313 tok
+[qwen4] gear       PASS  answer='100'                             11s    407 tok
+
+== Reasoning summary ==
+model              score     time   tokens
+qwen4              11/12     164s     3985
+[qwen4] weather   PASS  calls=['get_weather']     8s
+[qwen4] currency  PASS  calls=['get_exchange_rate', 'calculator']    10s
+[qwen4] ticket    FAIL  calls=['search_parts', 'create_ticket']    19s  missed: ['quantity 10 in title']
+[qwen4] no_tool   PASS  calls=[]     3s
+[qwen4] compare   PASS  calls=['get_weather', 'get_weather']    10s
+[qwen4] error     PASS  calls=['get_weather']    10s
+
+== Tool-calling summary ==
+model            scenarios   checks    time
+qwen4                  5/6    16/17     60s
+[qwen4] landscape ... 119s, 4925 tok, finish=stop, html=yes
+[qwen4] engine ... 195s, 7334 tok, finish=stop, html=yes
+[qwen4] garden ... 182s, 7902 tok, finish=stop, html=yes

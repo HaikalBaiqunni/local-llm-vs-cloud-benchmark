@@ -1,0 +1,110 @@
+[
+ {
+  "id": "riddle_id",
+  "ok": false,
+  "answer": "Tidak dapat ditentukan — nama anak ketiga tidak disebutkan dalam soal (\"Maret\" hanyalah tebakan berdasarkan pola)",
+  "expected": "['budi']",
+  "seconds": 14.5,
+  "tokens": 386,
+  "reply": "**Analisis:**\n\nSoal hanya memberi dua informasi nama:\n- Anak pertama → Januari\n- Anak kedua → Februari\n\nNama anak ketiga **tidak pernah disebutkan** sama sekali. Godaan umum adalah langsung menjawab \"Maret\" karena mengikuti pola nama bulan — tetapi itu hanyalah dugaan berdasarkan pola, bukan fakta dari soal. Ibu Budi bisa saja menamai anaknya dengan nama apa pun (misalnya Mei, April, atau bahkan nama non-bulan), dan soal tidak menyediakan petunjuk apa pun untuk memastikannya.\n\nKesimpulan: informasi yang tersedia tidak cukup untuk menentukan nama anak ketiga.\n\nANSWER: Tidak dapat ditentukan — nama anak ketiga tidak disebutkan dalam soal (\"Maret\" hanyalah tebakan berdasarkan pola)"
+ },
+ {
+  "id": "bat_ball",
+  "ok": true,
+  "answer": "15",
+  "expected": "[15, 0.15]",
+  "seconds": 10.8,
+  "tokens": 394,
+  "reply": "## Setting Up\n\nLet the pen cost **p** dollars. Then the notebook costs **p + 1.00** dollars (one dollar more).\n\nTogether they cost $1.30:\n\n$$p + (p + 1.00) = 1.30$$\n\n## Solving\n\n$$2p + 1.00 = 1.30$$\n$$2p = 0.30$$\n$$p = 0.15$$\n\n## Checking the Common Wrong Answer\n\nMost people blurt out \"10 cents,\" but that fails: if the pen were $0.10, the notebook would be $1.10 (only a **$1.00** difference? no — let's check): $0.10 + $1.10 = $1.20 ≠ $1.30. So 10 cents is wrong.\n\n## Verifying Our Answer\n\n- Pen: $0.15\n- Notebook: $1.15\n- Total: $0.15 + $1.15 = **$1.30** ✓\n- Difference: $1.15 − $0.15 = **$1.00** ✓\n\nBoth conditions hold, so the pen costs 15 cents.\n\nANSWER: 15"
+ },
+ {
+  "id": "weekday",
+  "ok": true,
+  "answer": "Thursday",
+  "expected": "['thursday']",
+  "seconds": 7.4,
+  "tokens": 233,
+  "reply": "## Working through it\n\n**Step 1: Use the 7-day cycle.**\nDays of the week repeat every 7 days, so only the *remainder* when dividing by 7 matters.\n\n**Step 2: Divide 100 by 7.**\n\n$$100 \\div 7 = 14 \\text{ remainder } 2$$\n\nsince $14 \\times 7 = 98$, and $100 - 98 = 2$.\n\n**Step 3: Interpret the result.**\nAfter 98 days (exactly 14 weeks), it will still be Tuesday. Then I need to count 2 more days forward:\n\n- 99 days → Wednesday\n- 100 days → **Thursday**\n\nANSWER: Thursday"
+ },
+ {
+  "id": "letters",
+  "ok": true,
+  "answer": "6",
+  "expected": "6",
+  "seconds": 9.1,
+  "tokens": 322,
+  "reply": "Let me count the letter 'r' in each word carefully.\n\n**\"strawberry\"** — breaking it into letters:\n- s, t, **r**, a, w, b, e, **r**, **r**, y\n\nThat's an 'r' at position 3 (st**r**aw), then positions 8 and 9 (be**rr**y) → **3 r's**\n\n**\"raspberry\"** — breaking it into letters:\n- **r**, a, s, p, b, e, **r**, **r**, y\n\nThat's an 'r' at position 1 (**r**asp), then positions 7 and 8 (be**rr**y) → **3 r's**\n\n**Total:** 3 + 3 = 6\n\nANSWER: 6"
+ },
+ {
+  "id": "boxes",
+  "ok": true,
+  "answer": "Mixed",
+  "expected": "['mixed']",
+  "seconds": 8.0,
+  "tokens": 211,
+  "reply": "**Reasoning:**\n\n- All labels are wrong, so the box labeled **\"Mixed\"** is not mixed — it contains only apples or only oranges.\n- You pulled an apple from it → that box must be **Apples**.\n- Now consider the box labeled **\"Oranges\"**: its label is wrong, so it can't be Oranges. And Apples are already taken by the \"Mixed\"-labeled box. So it must be **Mixed**.\n- (By elimination, the box labeled \"Apples\" contains Oranges.)\n\nANSWER: Mixed"
+ },
+ {
+  "id": "sum_3_5",
+  "ok": true,
+  "answer": "9368",
+  "expected": "9368",
+  "seconds": 14.1,
+  "tokens": 607,
+  "reply": "## Setting Up\n\nI'll use inclusion–exclusion:\n\n$$S = S_3 + S_5 - S_{15}$$\n\nwhere each $S_k$ is the sum of multiples of $k$ from 1 to 200.\n\n**Multiples of 3:** The largest is $\\lfloor 200/3 \\rfloor = 66$, so there are 66 terms:\n$$S_3 = 3(1 + 2 + \\cdots + 66) = 3 \\cdot \\frac{66 \\cdot 67}{2} = 3 \\cdot 2211 = 6633$$\n\n**Multiples of 5:** The largest is $\\lfloor 200/5 \\rfloor = 40$, so there are 40 terms:\n$$S_5 = 5(1 + 2 + \\cdots + 40) = 5 \\cdot \\frac{40 \\cdot 41}{2} = 5 \\cdot 820 = 4100$$\n\n**Multiples of 15:** The largest is $\\lfloor 200/15 \\rfloor = 13$, so there are 13 terms:\n$$S_{15} = 15(1 + 2 + \\cdots + 13) = 15 \\cdot \\frac{13 \\cdot 14}{2} = 15 \\cdot 91 = 1365$$\n\n## Combining\n\n$$S = 6633 + 4100 - 1365 = 9368$$\n\n(The subtraction of $S_{15}$ removes the double-counting of numbers divisible by both 3 and 5.)\n\nANSWER: 9368"
+ },
+ {
+  "id": "thermal",
+  "ok": true,
+  "answer": "2.4",
+  "expected": "2.4",
+  "seconds": 17.7,
+  "tokens": 416,
+  "reply": "## Setting Up\n\nThermal expansion follows:\n\n$$\\Delta L = \\alpha \\, L_0 \\, \\Delta T$$\n\n**Given:**\n- $L_0 = 2.000\\text{ m} = 2000\\text{ mm}$\n- $\\alpha = 12\\times10^{-6}\\ ^\\circ\\text{C}^{-1}$\n- $\\Delta T = 120^\\circ\\text{C} - 20^\\circ\\text{C} = 100^\\circ\\text{C}$\n\n## Calculation\n\n$$\\frac{\\Delta L}{L_0} = \\alpha \\,\\Delta T = (12\\times10^{-6})(100) = 1.2\\times10^{-3}$$\n\nThat's a fractional increase of 0.12 %.\n\n$$\\Delta L = (1.2\\times10^{-3})(2000\\text{ mm}) = 2.4\\text{ mm}$$\n\n## Check\n\nThe new length would be 2.0024 m — an increase of only about a quarter of a centimetre, which is reasonable for steel heated through 100 °C (steel expands roughly 1 mm per metre per 8–10 °C).\n\nANSWER: 2.4"
+ },
+ {
+  "id": "dice",
+  "ok": true,
+  "answer": "3/4",
+  "expected": "3/4",
+  "seconds": 21.0,
+  "tokens": 373,
+  "reply": "## Setting Up\n\nThe product of two numbers is **odd** only when *both* factors are odd. Otherwise, if at least one die shows an even number, the product is even.\n\nSo it's easiest to compute the complement:\n\n$$P(\\text{even product}) = 1 - P(\\text{odd product})$$\n\n## Counting Odd Products\n\nEach die has three odd faces: 1, 3, 5 (out of 6 equally likely outcomes).\n\n- Die 1 odd: $P = \\dfrac{3}{6} = \\dfrac{1}{2}$\n- Die 2 odd: $P = \\dfrac{3}{6} = \\dfrac{1}{2}$\n\nSince the dice are independent:\n\n$$P(\\text{odd product}) = \\frac{1}{2}\\cdot\\frac{1}{2} = \\frac{1}{4}$$\n\nEquivalently, counting out of all $6 \\times 6 = 36$ outcomes: there are $3 \\times 3 = 9$ outcomes where both dice are odd, giving $\\dfrac{9}{36} = \\dfrac{1}{4}$.\n\n## Final Computation\n\n$$P(\\text{even product}) = 1 - \\frac{1}{4} = \\frac{3}{4}$$\n\n(Check: $36 - 9 = 27$ favorable outcomes, and $\\frac{27}{36} = \\frac{3}{4}$.) ✓\n\nANSWER: 3/4"
+ },
+ {
+  "id": "ages",
+  "ok": true,
+  "answer": "Bob",
+  "expected": "['bob']",
+  "seconds": 22.0,
+  "tokens": 160,
+  "reply": "**Setting up the comparisons:**\n\n- Alice is older than Bob → Alice > Bob\n- Carol is younger than Bob → Bob > Carol\n- Dave is older than Alice → Dave > Alice\n\n**Chaining them together (oldest → youngest):**\n\nDave > Alice > Bob > Carol\n\nSo the age order from oldest to youngest is:\n1. Dave (oldest)\n2. Alice\n3. Bob\n4. Carol (youngest)\n\nThe youngest is Carol, so the **second youngest** is Bob.\n\nANSWER: Bob"
+ },
+ {
+  "id": "sheep",
+  "ok": true,
+  "answer": "9",
+  "expected": "9",
+  "seconds": 12.9,
+  "tokens": 163,
+  "reply": "This is a classic word-play puzzle. Let me parse the phrasing carefully.\n\n\"All but 9 run away\" — here \"but\" means \"except.\" So the sentence says: *all of them, except for 9, ran away.*\n\nThat means 8 sheep (17 − 9) left, and the exception — 9 sheep — stayed behind with the farmer.\n\nA common trap is to compute 17 − 9 = 8 or to assume \"all\" plus \"9\" adds up differently, but the phrase explicitly carves out exactly 9 as the ones that did *not* run away.\n\nANSWER: 9"
+ },
+ {
+  "id": "clock",
+  "ok": true,
+  "answer": "130",
+  "expected": "130",
+  "seconds": 15.5,
+  "tokens": 313,
+  "reply": "## Setting Up\n\nMeasure angles clockwise from the 12 o'clock position.\n\n**Minute hand:**\nEach minute corresponds to 360°/60 = 6°.\nAt 40 minutes: 40 × 6° = **240°**\n\n**Hour hand:**\nThe hour hand moves 360°/12 = 30° per hour, plus 30°/60 = 0.5° per minute.\nAt 3:40: 3 × 30° + 40 × 0.5° = 90° + 20° = **110°**\n\n## Finding the Angle\n\nDifference: |240° − 110°| = 130°\n\nSince 130° < 180°, this is already the smaller angle (the other one would be 230°).\n\nANSWER: 130"
+ },
+ {
+  "id": "gear",
+  "ok": true,
+  "answer": "100",
+  "expected": "100",
+  "seconds": 11.1,
+  "tokens": 407,
+  "reply": "## Setting Up the Gear Train\n\n**Stage 1: Gear A → Gear B**\n\nWhen a driver gear turns a driven gear, the speeds are inversely proportional to tooth counts:\n\n$$\\frac{N_B}{N_A} = \\frac{T_A}{T_B}$$\n\n$$N_B = 900 \\times \\frac{20}{60} = 300 \\text{ rpm}$$\n\n**Stage 2: Gear C (same shaft as B)**\n\nGears on the same shaft rotate together, so:\n\n$$N_C = N_B = 300 \\text{ rpm}$$\n\n**Stage 3: Gear C → Gear D**\n\n$$N_D = 300 \\times \\frac{15}{45} = 100 \\text{ rpm}$$\n\n## Check with Total Ratio\n\nTotal ratio $= \\dfrac{T_A \\cdot T_C}{T_B \\cdot T_D} = \\dfrac{20 \\times 15}{60 \\times 45} = \\dfrac{300}{2700} = \\dfrac{1}{9}$\n\n$$N_D = \\frac{900}{9} = 100 \\text{ rpm}$$\n\nThe overall reduction is 9:1, so gear D turns slowly but with greater torque.\n\nANSWER: 100"
+ }
+]

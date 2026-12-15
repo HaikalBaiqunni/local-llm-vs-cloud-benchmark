@@ -1,0 +1,52 @@
+[gemma4qat] task1 ... 75s, 6268 tokens, ~84 tok/s overall
+[gemma4qat] task2 ... 27s, 2147 tokens, ~81 tok/s overall
+[gemma4qat] task3 ... model              task1     task2     task3
+claude           missing   missing   missing
+gemma4               7/7       7/7     23/23
+gemma4qat            7/7       7/7     23/23
+gptoss               7/7       7/7     23/23
+qwen38               7/7       7/7     19/23
+qwen38_nothink       7/7       7/7     23/23
+qwen4                7/7       7/7     23/23
+133s, 11449 tokens, ~86 tok/s overall
+
+== Scores ==
+
+(tok/s above includes prompt processing and thinking time; read the server log for exact generation speed)
+model              task1     task2     task3
+claude           missing   missing   missing
+gemma4               7/7       7/7     23/23
+gemma4qat            7/7       7/7     23/23
+gptoss               7/7       7/7     23/23
+qwen38               7/7       7/7     19/23
+qwen38_nothink       7/7       7/7     23/23
+qwen4                7/7       7/7     23/23
+[gemma4qat] riddle_id  PASS  answer='Budi'                             9s    558 tok
+[gemma4qat] bat_ball   PASS  answer='15'                              17s   1309 tok
+[gemma4qat] weekday    PASS  answer='Thursday'                        65s   5643 tok
+[gemma4qat] letters    PASS  answer='6'                              136s  11829 tok
+[gemma4qat] boxes      PASS  answer='Mixed'                           47s   4063 tok
+[gemma4qat] sum_3_5    PASS  answer='9368'                            87s   7604 tok
+[gemma4qat] thermal    PASS  answer='2.4'                             24s   1936 tok
+[gemma4qat] dice       PASS  answer='3/4'                             20s   1605 tok
+[gemma4qat] ages       PASS  answer='Bob'                             20s   1454 tok
+[gemma4qat] sheep      PASS  answer='9'                                6s    316 tok
+[gemma4qat] clock      PASS  answer='130'                             36s   3065 tok
+[gemma4qat] gear       PASS  answer='100'                             22s   1830 tok
+
+== Reasoning summary ==
+model              score     time   tokens
+gemma4qat          12/12     490s    41212
+[gemma4qat] weather   PASS  calls=['get_weather']     8s
+[gemma4qat] currency  PASS  calls=['get_exchange_rate', 'calculator']    10s
+[gemma4qat] ticket    PASS  calls=['search_parts', 'create_ticket']    19s
+[gemma4qat] no_tool   PASS  calls=[]     3s
+[gemma4qat] compare   PASS  calls=['get_weather', 'get_weather']     8s
+[gemma4qat] error     PASS  calls=['get_weather']     8s
+
+== Tool-calling summary ==
+model            scenarios   checks    time
+gemma4qat              6/6    17/17     56s
+[gemma4qat] landscape ... 65s, 5649 tok, finish=stop, html=yes
+[gemma4qat] engine ... 258s, 21266 tok, finish=stop, html=yes
+[gemma4qat] garden ... 71s, 6014 tok, finish=stop, html=yes

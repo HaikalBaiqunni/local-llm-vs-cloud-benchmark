@@ -1,0 +1,26 @@
+{
+ "landscape": {
+  "seconds": 65.4,
+  "tokens": 5649,
+  "reasoning_tokens": 2758,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 9128
+ },
+ "engine": {
+  "seconds": 257.9,
+  "tokens": 21266,
+  "reasoning_tokens": 18184,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 10350
+ },
+ "garden": {
+  "seconds": 70.6,
+  "tokens": 6014,
+  "reasoning_tokens": 2186,
+  "finish_reason": "stop",
+  "html_saved": true,
+  "html_chars": 12825
+ }
+}

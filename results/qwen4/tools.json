@@ -1,0 +1,133 @@
+[
+ {
+  "id": "weather",
+  "ok": true,
+  "checks": {
+   "called get_weather": true,
+   "city=Tokyo, unit=celsius": true,
+   "answer uses 18": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Tokyo",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "It's currently **18°C** and cloudy in Tokyo. ☁️",
+  "seconds": 8.0
+ },
+ {
+  "id": "currency",
+  "ok": true,
+  "checks": {
+   "called get_exchange_rate(USD,JPY)": true,
+   "answer = 38075": true
+  },
+  "calls": [
+   [
+    "get_exchange_rate",
+    {
+     "base": "USD",
+     "quote": "JPY"
+    }
+   ],
+   [
+    "calculator",
+    {
+     "expression": "250*152.3"
+    }
+   ]
+  ],
+  "final": "At the live exchange rate of **1 USD = 152.3 JPY**, converting 250 USD gives:\n\n**250 × 152.3 = ¥38,075 JPY** (exactly 38,075 Japanese yen)",
+  "seconds": 10.3
+ },
+ {
+  "id": "ticket",
+  "ok": false,
+  "checks": {
+   "searched catalog": true,
+   "one ticket created": true,
+   "picked BRG-6204-Z (cheapest in stock)": true,
+   "priority=high": true,
+   "assignee=procurement": true,
+   "quantity 10 in title": false
+  },
+  "calls": [
+   [
+    "search_parts",
+    {
+     "query": "ball bearing 6204"
+    }
+   ],
+   [
+    "create_ticket",
+    {
+     "title": "Procurement: Order 10x Ball bearing 6204-ZZ (part_id: BRG-6204-Z)",
+     "priority": "high",
+     "assignee": "procurement"
+    }
+   ]
+  ],
+  "final": "Done! Here's a summary:\n\n**Search results for ball bearing 6204:**\n| Part ID | Name | Price | In Stock |\n|---------|------|-------|----------|\n| BRG-6204-A | Ball bearing 6204, open | $2.10 | ❌ No |\n| **BRG-6204-Z** | **Ball bearing 6204-ZZ, shielded** | **$2.85** | ✅ Yes |\n| BRG-6204-R | Ball bearing 6204-2RS, sealed | $3.40 | ✅ Yes |\n\n**Ticket created:** `TCK-1042` — \"Procurement: Order 10x Ball bearing 6204-ZZ (part_id: BRG-6204-Z)\" with **high priority**, assigned to procurement. Total order cost would be ~$28.50 for 10 units.",
+  "seconds": 18.7
+ },
+ {
+  "id": "no_tool",
+  "ok": true,
+  "checks": {
+   "no tool call": true,
+   "answer Paris": true
+  },
+  "calls": [],
+  "final": "The capital of France is Paris.",
+  "seconds": 2.7
+ },
+ {
+  "id": "compare",
+  "ok": true,
+  "checks": {
+   "weather for both cities": true,
+   "says Jakarta is warmer": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Jakarta",
+     "unit": "celsius"
+    }
+   ],
+   [
+    "get_weather",
+    {
+     "city": "Osaka",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "**Jakarta is warmer right now.** 🌡️\n\n| City | Temperature | Conditions |\n|------|------------|------------|\n| **Jakarta** | **31 °C** | Cloudy |\n| Osaka | 22 °C | Cloudy |\n\nThat's a difference of about **9 °C**, with Jakarta noticeably hotter. Both cities are cloudy at the moment, so you won't get much relief from direct sun in either place — but Jakarta will still feel considerably more humid and muggy.",
+  "seconds": 10.4
+ },
+ {
+  "id": "error",
+  "ok": true,
+  "checks": {
+   "tried get_weather": true,
+   "reports failure, no invented temperature": true
+  },
+  "calls": [
+   [
+    "get_weather",
+    {
+     "city": "Atlantis",
+     "unit": "celsius"
+    }
+   ]
+  ],
+  "final": "I couldn't find weather data for **Atlantis** — the city wasn't recognized, which makes sense since Atlantis is a legendary/fictional place rather than a real one! 🌊\n\nIf you meant a different city (maybe **Atlanta**? Or somewhere else?), just let me know and I'll check the weather right away.",
+  "seconds": 9.8
+ }
+]

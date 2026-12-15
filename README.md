@@ -15,13 +15,16 @@ The local models were tested on four kinds of work:
 
 - **GPU:** RTX 4090 Laptop (16 GB VRAM). **CPU:** i9-13980HX. **RAM:** 64 GB.
 - **Server:** LM Studio (llama.cpp), OpenAI-compatible API at `http://localhost:1235/v1`.
-- **VRAM:** every local model ran fully in VRAM, with MoE expert offload to CPU set to 0.
+- **VRAM:** every local model ran fully in VRAM, with MoE expert offload to CPU set to 0, except Qwen4-35B-A3B (31.8 GB), which runs partly from system RAM.
+- **Speed** is generation speed from the server log (output tokens per second, excluding prompt processing).
 
 | Model | Quant | Size | Vision | Speed (tok/s) |
 |---|---|---|---|---|
 | gpt-oss-20b | MXFP4 | 12.1 GB | no | ~128 |
 | Gemma 4 26B-A4B | UD-Q3_K_XL | 12.9 GB | yes | ~110–147 |
-| Qwen3.8-27B | UD-Q3_K_XL | 13.2 GB | yes | ~55–58 (with MTP) |
+| Qwen3.8-27B | UD-Q3_K_XL | 13.2 GB | yes | ~55–58 (with MTP), ~31 without |
+| Qwen4-35B-A3B *(added later)* | UD-Q3_K_XL | 31.8 GB | yes | ~37–46 (partly in RAM) |
+| Gemma 4 26B-A4B QAT *(added later)* | Google QAT Q4_0 | 14.4 GB | yes | ~88–91 (no MTP) |
 | Claude Opus 5.5 | cloud | – | yes | not comparable |
 
 ## Results
@@ -36,13 +39,31 @@ The local models were tested on four kinds of work:
 | **Three.js Japanese garden** (/10) | 3 | 5 | 1 → **7 after a 1-line fix**† | 8* |
 | **Three.js total** | 10/30 | 16/30 | 16/30 (22/30 fixed†) | 21/30* |
 
+### Added later: Qwen4 and Gemma 4 QAT
+
+Run on 2026-12-15 after a Bionic runtime update added Qwen4 support. Same prompts and scripts, one attempt each.
+
+| Test | Qwen4-35B-A3B | Gemma 4 26B-A4B QAT |
+|---|---|---|
+| Coding (3 tasks, hidden unit tests) | 3/3 | 3/3 |
+| Reasoning (12 problems) | 11/12 (164 s, 4.0K tokens) | 12/12 (490 s, 41.2K tokens) |
+| Tool calling (6 scenarios) | 5/6 (60 s) | 6/6 (56 s) |
+| **Three.js landscape** (/10) | 6 | 4 |
+| **Three.js inline-4 engine** (/10) | 7 | 2 |
+| **Three.js Japanese garden** (/10) | **8** | 3 |
+| **Three.js total** | **21/30** | 9/30 |
+| Generation speed | ~37–46 tok/s | ~88–91 tok/s |
+
+- **Qwen4 is the best local model in this test.** All three scenes ran on the first try with 4.9K–7.9K tokens each (Qwen3.8 needed caps and still crashed), and its garden is the best local one. Its 21/30 matches the cloud baseline's self-scored total. It missed one riddle and left the quantity out of one ticket title.
+- **Gemma 4 QAT did worse than the smaller UD-Q3_K_XL build** on the scenes (9/30 vs 16/30) and is slower without an MTP draft file. With one attempt each, part of that gap may be variance, but nothing here favours keeping both builds.
+
 † Qwen's garden failed on all 7 attempts. In the last one, the only bug was a wrong import path (`utils/BufferUtils.js` instead of `utils/BufferGeometryUtils.js`). The report shows the scene with that one line fixed, clearly marked, next to the original error, because the point is to see what a local model can produce. The as-generated score stays 1/10. Files: `results/qwen38/scene_garden.html` (original) and `results/qwen38/garden_fixed/` (fixed). The report also has a "Crashed attempts, after minimal fixes" section: four more Qwen runs that crashed, each repaired with one to three small edits (mostly garbled characters) and re-recorded. Fixed, Qwen's first landscape attempt scores 8/10, the best landscape in the test. Those files are in `results/qwen38/fixed/`; the originals are unchanged.
 
 \* Claude wrote its scenes in chat: same prompt, one attempt, no fixes after seeing the render. Claude also scored its own work, so read its scores with caution. Its time and token counts are not comparable.
 
 ### Takeaways
 
-- **The easy tests don't separate the models.** All three local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
+- **The easy tests don't separate the models.** All three original local models got full marks on coding, reasoning and tool calling. Only the open-ended visual test showed real differences.
 - **Qwen3.8-27B makes the best scenes when it finishes, but it's slow and unpredictable.** It scored 7 and 8 on the first two scenes, then failed all seven garden attempts: it overthought with no cap, ran out of room with a 20K cap, stopped early once, wrote complete files broken by garbled characters (12K, 16K and 18K caps), and finally, with MTP off, clean code with one wrong import path. With that single line fixed, the scene scores 7/10. The report shows the fixed version, marked as such.
 - **Gemma 4 is the fast, dependable middle option.** Every attempt ran.
 - **gpt-oss-20b is great at reasoning and tools, and weak at spatial 3D code.**

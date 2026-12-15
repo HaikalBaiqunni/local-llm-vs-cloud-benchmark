@@ -1,0 +1,11 @@
+{
+ "gif": "scene_landscape.gif",
+ "fps": 8.5,
+ "seconds": 7.1,
+ "errors": [
+  "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: Vertex shader is not compiled.\nVERTEX\n\nERROR: 0:74: 'matNormalMatrix' : undeclared identifier\n\n  69: \n  70: \n  71:        "
+ ],
+ "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "detail": 42.5,
+ "motion": 4.11
+}
